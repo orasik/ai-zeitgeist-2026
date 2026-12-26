@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Zeitgeist 2026</title>
+<meta name="description" content="A timeline of AI in 2026: 287 entries, month by month.">
+<link rel="canonical" href="https://orasik.github.io/ai-zeitgeist-2026/">
+<meta property="og:url" content="https://orasik.github.io/ai-zeitgeist-2026/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Zeitgeist 2026">
+<meta property="og:description" content="A timeline of AI in 2026: 287 entries, month by month.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0C2A30">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=Jost:wght@300;400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F2F5F4}
+a{color:#9A4519}a:hover{color:#0C2A30}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #C9692F;outline-offset:4px}
+input::placeholder{color:#B5C9CB;opacity:1}
+option{color:#0C2A30;background:#fff}
+.slim{display:none!important}
+@container (max-width:960px){.wide{display:none!important}.slim{display:flex!important}}
+@keyframes draw{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>This page needs JavaScript to show the timeline.</noscript>
+<template id="view">
+<div style="container-type: inline-size; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; color: #0C2A30; background: #F2F5F4; font-size: 16px; line-height: 1.55">
+
+<header id="year" style="background: #0C2A30; color: #F2F5F4">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 3.4cqw, 40px) clamp(28px, 3.6cqw, 44px); display: flex; flex-direction: column; gap: clamp(36px, 5cqw, 64px)">
+<nav aria-label="Share this timeline" style="min-height: 60px; display: flex; flex-wrap: wrap; gap: 0 10px; align-items: center; justify-content: space-between; border-bottom: 1px solid #35565B; font-size: clamp(14px, 1.4cqw, 16px)">
+<span class="wide" style="color: #C6D6D7">Share this timeline</span><span class="slim" style="color: #C6D6D7">Share</span>
+<span style="display: flex; flex-wrap: wrap; gap: 0 clamp(10px, 2.6cqw, 32px); align-items: center"><sc-for list="{{ shares }}" as="n" hint-placeholder-count="4"><a href="{{ n.href }}" target="_blank" rel="noopener" aria-label="{{ n.aria }}" style="min-height: 44px; display: inline-flex; align-items: center; color: #F2F5F4; font-size: inherit; text-decoration: none; white-space: nowrap">{{ n.name }}</a></sc-for><button onClick="{{ copy }}" style="min-height: 44px; display: inline-flex; align-items: center; color: #F2F5F4; font-size: inherit; text-decoration: none; white-space: nowrap; min-width: 4.6em; line-height: inherit; padding: 0; border: 0; background: transparent; cursor: pointer">{{ copyLabel }}</button></span>
+</nav>
+<h1 style="margin: 0; font-family: Jost, 'Century Gothic', Futura, sans-serif; font-size: clamp(40px, 14cqw, 138px); line-height: 0.92; font-weight: 300; letter-spacing: -0.045em">AI Zeitgeist <span style="color: #F0A274">2026</span></h1>
+
+<nav aria-label="Months" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(5px, 1.5cqw, 20px); align-items: end">
+<sc-for list="{{ ruler }}" as="m" hint-placeholder-count="12">
+<button onClick="{{ m.go }}" aria-label="{{ m.aria }}" style="border: 0; background: transparent; color: {{ m.ink }}; padding: 0; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; text-align: left; min-height: 220px">
+<span aria-hidden="true" style="display: flex; flex-direction: column; gap: 5px; transform-origin: left; animation: draw {{ m.dur }} cubic-bezier(0.2, 0.7, 0.1, 1)">
+<sc-for list="{{ m.ticks }}" as="t" hint-placeholder-count="24"><span style="display: block; height: 1px; background: {{ t.c }}"></span></sc-for>
+</span>
+<span style="display: block; font-family: Jost, 'Century Gothic', Futura, sans-serif; font-size: clamp(12px, 1.8cqw, 22px); font-weight: 400; line-height: 1.2">{{ m.short }}<span style="display: block; font-size: clamp(12px, 1.25cqw, 15px); color: #A9C0C2">{{ m.n }}</span></span>
+</button>
+</sc-for>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px clamp(20px, 3cqw, 40px); align-items: center">
+<label style="flex: 2 1 260px; display: block"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search the year</span><input type="search" value="{{ q }}" onChange="{{ setQ }}" placeholder="Search the whole year" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0; border: 0; border-bottom: 1px solid #6F9194; border-radius: 0; background: transparent; color: #F2F5F4; font: inherit; font-size: 17px"></label>
+<label style="flex: 1 1 200px; display: block"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Category</span><select value="{{ cat }}" onChange="{{ setCat }}" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0; border: 0; border-bottom: 1px solid #6F9194; border-radius: 0; background: #0C2A30; color: #F2F5F4; font: inherit; font-size: 17px">
+<option value="">All categories</option><option>App</option><option>Benchmark</option><option>Business</option><option>Business model</option><option>Concept</option><option>Controversy</option><option>Culture</option><option>Developer tool</option><option>Experiment</option><option>Hardware</option><option>Model</option><option>News</option><option>Research</option><option>Social network</option><option>Technique</option><option>Terminology</option><option>Viral meme</option>
+</select></label>
+<p aria-live="polite" style="margin: 0; flex: 0 1 auto; color: #C6D6D7">{{ shown }}</p>
+</div>
+</div>
+</header>
+
+<div style="position: sticky; top: 0; height: 0; z-index: 5">
+<sc-if value="{{ past }}" hint-placeholder-val="{{ false }}">
+<div style="background: #0C2A30">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(8px, 3.4cqw, 40px); display: flex; gap: clamp(2px, 2.6cqw, 32px); align-items: center">
+<nav aria-label="Jump to month" style="flex: 1 1 0; min-width: 0"><div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(0px, 0.8cqw, 12px)">
+<sc-for list="{{ ruler }}" as="m" hint-placeholder-count="12"><button onClick="{{ m.go }}" aria-label="{{ m.aria }}" style="height: 48px; padding: 2px 0 0; border: 0; border-bottom: 2px solid {{ m.mark }}; background: transparent; color: {{ m.ink }}; font-family: Jost, 'Century Gothic', Futura, sans-serif; font-size: clamp(12px, 1.5cqw, 17px); text-align: left; cursor: pointer">{{ m.short }}</button></sc-for>
+</div></nav>
+<nav class="wide" aria-label="Share" style="display: flex; gap: 20px; align-items: center; font-size: 15px"><span style="color: #C6D6D7">Share</span><span style="display: flex; flex-wrap: wrap; gap: 0 18px; align-items: center"><sc-for list="{{ shares }}" as="n" hint-placeholder-count="4"><a href="{{ n.href }}" target="_blank" rel="noopener" aria-label="{{ n.aria }}" style="min-height: 44px; display: inline-flex; align-items: center; color: #F2F5F4; font-size: 15px; text-decoration: none; white-space: nowrap">{{ n.name }}</a></sc-for><button onClick="{{ copy }}" style="min-height: 44px; display: inline-flex; align-items: center; color: #F2F5F4; font-size: 15px; text-decoration: none; white-space: nowrap; min-width: 4.6em; line-height: inherit; padding: 0; border: 0; background: transparent; cursor: pointer">{{ copyLabel }}</button></span></nav>
+<button class="slim" onClick="{{ share }}" aria-label="Share this timeline" style="display: flex; flex: none; width: 44px; height: 48px; padding: 0; border: 0; background: transparent; color: #F0A274; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12.5V2.5M6.5 5.5 10 2l3.5 3.5M5 9H3.5v8.5h13V9H15"></path></svg></button>
+</div>
+<sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}"><nav aria-label="Share on" style="padding: 0 clamp(12px, 3.4cqw, 40px); border-top: 1px solid #35565B; display: flex; justify-content: center"><span style="display: flex; flex-wrap: wrap; gap: 0 clamp(9px, 3.6cqw, 22px); align-items: center"><sc-for list="{{ shares }}" as="n" hint-placeholder-count="4"><a href="{{ n.href }}" target="_blank" rel="noopener" aria-label="{{ n.aria }}" style="min-height: 48px; display: inline-flex; align-items: center; color: #F2F5F4; font-size: clamp(14px, 4cqw, 16px); text-decoration: none; white-space: nowrap">{{ n.name }}</a></sc-for><button onClick="{{ copy }}" style="min-height: 48px; display: inline-flex; align-items: center; color: #F2F5F4; font-size: clamp(14px, 4cqw, 16px); text-decoration: none; white-space: nowrap; min-width: 4.6em; line-height: inherit; padding: 0; border: 0; background: transparent; cursor: pointer">{{ copyLabel }}</button></span></nav></sc-if>
+</div>
+</sc-if>
+</div>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 3.4cqw, 40px)">
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 88px 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start"><p style="margin: 0; font-family: Jost, 'Century Gothic', Futura, sans-serif; font-size: 30px; font-weight: 300">No entries match that search.</p><button onClick="{{ clear }}" style="height: 46px; padding: 0 22px; border: 0; border-radius: 2px; background: #0C2A30; color: #F2F5F4; font-size: 16px; font-weight: 500; cursor: pointer">Clear search</button></div>
+</sc-if>
+
+<sc-for list="{{ months }}" as="m" hint-placeholder-count="3">
+<section aria-label="{{ m.name }}" style="position: relative">
+<div id="{{ m.id }}" aria-hidden="true" style="position: absolute; top: -30px; height: 1px; width: 1px"></div>
+
+<div style="display: grid; grid-template-columns: clamp(46px, 12cqw, 148px) clamp(30px, 5.4cqw, 68px) minmax(0, 1fr)">
+<div style="padding-top: clamp(41px, 6.4cqw, 82px); text-align: right; color: #4C6669; font-size: clamp(12px, 1.3cqw, 14px); line-height: 1.3"><span style="display: block; font-family: Jost, 'Century Gothic', Futura, sans-serif; font-size: clamp(20px, 2cqw, 24px); line-height: 1.1; color: #0C2A30">{{ m.n }}</span>entries</div>
+<div aria-hidden="true" style="position: relative">
+<div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: {{ m.above }}"></div>
+<div style="position: absolute; left: 50%; top: clamp(54px, 7.4cqw, 94px); bottom: 0; width: 1px; background: {{ m.line }}"></div>
+<div style="position: absolute; left: 50%; top: clamp(46px, 6.6cqw, 85px); width: 17px; height: 17px; margin-left: -8px; box-sizing: border-box; border-radius: 50%; border: 1px solid #0C2A30; background: {{ m.fill }}; box-shadow: 0 0 0 6px #F2F5F4"></div>
+</div>
+<div style="padding: clamp(34px, 5cqw, 64px) 0 clamp(28px, 3.6cqw, 46px); display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 250px; min-width: 0">
+<h2 style="margin: 0; font-family: Jost, 'Century Gothic', Futura, sans-serif; font-size: clamp(42px, 6.8cqw, 84px); line-height: 0.98; font-weight: 300; letter-spacing: -0.035em">{{ m.name }}</h2>
+<p style="margin: 12px 0 0; font-size: clamp(17px, 1.7cqw, 20px); line-height: 1.4">{{ m.tag }}</p>
+<sc-if value="{{ m.closed }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; color: #4C6669; text-wrap: pretty">{{ m.peek }}</p></sc-if>
+</div>
+<button onClick="{{ m.toggle }}" aria-expanded="{{ m.open }}" style="flex: none; min-height: 44px; padding: 0; border: 0; background: transparent; color: #9A4519; font-size: 16px; font-weight: 500; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px">{{ m.btn }}</button>
+</div>
+</div>
+
+<sc-for list="{{ m.groups }}" as="g" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: clamp(46px, 12cqw, 148px) clamp(30px, 5.4cqw, 68px) minmax(0, 1fr)">
+<div style="text-align: right; padding-top: 8px"><sc-if value="{{ g.num }}" hint-placeholder-val="{{ true }}"><span style="display: block; font-family: Jost, 'Century Gothic', Futura, sans-serif; font-size: clamp(34px, 6cqw, 74px); line-height: 0.95; font-weight: 300; letter-spacing: -0.04em">{{ g.num }}</span></sc-if><span style="display: block; margin-top: 6px; font-size: clamp(12px, 1.3cqw, 14px); line-height: 1.3; color: #4C6669">{{ g.note }}</span></div>
+<div aria-hidden="true" style="position: relative">
+<div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #0C2A30"></div>
+<div style="position: absolute; left: 50%; bottom: 0; width: 13px; margin-left: -6px; height: {{ g.scale }}; background: repeating-linear-gradient(to top, #0C2A30 0 1px, transparent 1px 18px)"></div>
+<sc-if value="{{ g.num }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 50%; top: clamp(19px, 3.2cqw, 39px); width: 9px; height: 9px; margin-left: -4px; border-radius: 50%; background: #C9692F; box-shadow: 0 0 0 5px #F2F5F4"></div></sc-if>
+</div>
+<div style="padding: 10px 0 {{ g.pad }}; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 0 40px; align-items: start">
+<sc-for list="{{ g.leads }}" as="it" hint-placeholder-count="0">
+<div style="grid-column: 1 / -1; margin-bottom: 24px; border-radius: 2px; background: #0C2A30; color: #F2F5F4">
+<button onClick="{{ it.toggle }}" aria-expanded="{{ it.open }}" style="width: 100%; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; padding: clamp(22px, 3.4cqw, 42px); display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; font-size: 16px; line-height: 1.45"><span><span style="display: block; font-size: 15px; color: #F0A274">{{ it.cat }}</span><span style="display: block; font-family: Jost, 'Century Gothic', Futura, sans-serif; font-size: clamp(40px, 6.4cqw, 80px); line-height: 1; font-weight: 300; letter-spacing: -0.035em; margin: 6px 0 14px">{{ it.title }}</span><span style="display: block; font-size: clamp(17px, 1.7cqw, 20px)">{{ it.sub }}</span></span><span aria-hidden="true" style="flex: none; font-family: Jost, sans-serif; font-weight: 300; font-size: 36px; line-height: 0.9; color: #F0A274">{{ it.sign }}</span></button>
+<sc-if value="{{ it.open }}" hint-placeholder-val="{{ true }}"><div style="padding: 0 clamp(22px, 3.4cqw, 42px) clamp(24px, 3.4cqw, 42px)"><p style="margin: 0 0 12px; max-width: 560px; color: #D5E1E1">{{ it.detail }}</p><span style="display: flex; flex-wrap: wrap; gap: 4px 20px"><sc-for list="{{ it.links }}" as="k" hint-placeholder-count="1"><a href="{{ k.href }}" target="_blank" rel="noopener" style="color: #F0A274; text-underline-offset: 5px">{{ k.host }}</a></sc-for></span><sc-if value="{{ it.weekly }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; font-size: 14px; color: #A9C0C2">Date from that week’s ThursdAI log</p></sc-if></div></sc-if>
+</div>
+</sc-for>
+<sc-for list="{{ g.solo }}" as="it" hint-placeholder-count="0">
+<div style="grid-column: 1 / -1; border-top: 1px solid #B9C8C8; padding: 14px 0 22px; display: flex; flex-wrap: wrap; gap: 16px 40px; line-height: 1.45">
+<div style="flex: 0 1 calc((100% - 80px) / 3); min-width: min(260px, 100%)"><span style="display: block; font-size: 14px; color: #9A4519">{{ it.cat }}</span><h3 style="margin: 4px 0 6px; font-family: Jost, 'Century Gothic', Futura, sans-serif; font-size: 27px; line-height: 1.15; font-weight: 400; letter-spacing: -0.015em">{{ it.title }}</h3><p style="margin: 0; color: #355256">{{ it.sub }}</p></div>
+<div style="flex: 1 1 300px; min-width: 0; padding-top: clamp(0px, 2cqw, 25px)"><p style="margin: 0 0 10px; max-width: 540px; font-size: 17px; line-height: 1.55">{{ it.detail }}</p><span style="display: flex; flex-wrap: wrap; gap: 4px 20px"><sc-for list="{{ it.links }}" as="k" hint-placeholder-count="1"><a href="{{ k.href }}" target="_blank" rel="noopener" style="text-underline-offset: 5px">{{ k.host }}</a></sc-for></span><sc-if value="{{ it.weekly }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; font-size: 14px; color: #4C6669">Date from that week’s ThursdAI log</p></sc-if></div>
+</div>
+</sc-for>
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+<div style="border-top: 1px solid #B9C8C8">
+<button onClick="{{ it.toggle }}" aria-expanded="{{ it.open }}" style="width: 100%; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; padding: 14px 0 22px; display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; font-size: 16px; line-height: 1.45"><span><span style="display: block; font-size: 14px; color: #9A4519">{{ it.cat }}</span><span style="display: block; font-family: Jost, 'Century Gothic', Futura, sans-serif; font-size: 27px; line-height: 1.15; font-weight: 400; letter-spacing: -0.015em; margin: 4px 0 6px">{{ it.title }}</span><span style="display: block; color: #355256">{{ it.sub }}</span></span><span aria-hidden="true" style="flex: none; font-family: Jost, sans-serif; font-weight: 300; font-size: 28px; line-height: 0.9; color: #9A4519">{{ it.sign }}</span></button>
+<sc-if value="{{ it.open }}" hint-placeholder-val="{{ false }}"><div style="padding: 0 0 26px"><p style="margin: 0 0 10px">{{ it.detail }}</p><span style="display: flex; flex-wrap: wrap; gap: 4px 20px"><sc-for list="{{ it.links }}" as="k" hint-placeholder-count="1"><a href="{{ k.href }}" target="_blank" rel="noopener" style="text-underline-offset: 5px">{{ k.host }}</a></sc-for></span><sc-if value="{{ it.weekly }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; font-size: 14px; color: #4C6669">Date from that week’s ThursdAI log</p></sc-if></div></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-for>
+</main>
+
+<footer style="margin-top: clamp(40px, 6cqw, 88px); background: #0C2A30; color: #F2F5F4">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: clamp(60px, 8.4cqw, 116px) clamp(20px, 3.4cqw, 40px) clamp(32px, 3.6cqw, 48px); display: flex; flex-direction: column; align-items: center; text-align: center">
+<h2 style="margin: 0; font-family: Jost, 'Century Gothic', Futura, sans-serif; font-size: clamp(40px, 6.4cqw, 80px); line-height: 1; font-weight: 300; letter-spacing: -0.035em">Share the timeline</h2>
+<nav aria-label="Share on social media" style="margin-top: clamp(28px, 3.4cqw, 44px); display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+<sc-for list="{{ shares }}" as="n" hint-placeholder-count="4"><a href="{{ n.href }}" target="_blank" rel="noopener" aria-label="{{ n.aria }}" style="min-height: 48px; padding: 0 clamp(18px, 2.4cqw, 28px); display: inline-flex; align-items: center; justify-content: center; border: 1px solid #6F9194; border-radius: 2px; background: transparent; color: #F2F5F4; font-size: 17px; text-decoration: none; box-sizing: border-box">{{ n.name }}</a></sc-for>
+<button onClick="{{ copy }}" style="min-height: 48px; padding: 0 clamp(18px, 2.4cqw, 28px); display: inline-flex; align-items: center; justify-content: center; border: 1px solid #6F9194; border-radius: 2px; background: transparent; color: #F2F5F4; font-size: 17px; text-decoration: none; box-sizing: border-box; min-width: 8.2em; line-height: inherit; cursor: pointer">{{ copyLabel }}</button>
+</nav>
+<p style="margin: clamp(60px, 7.4cqw, 104px) 0 0; font-size: 15px; color: #C6D6D7; text-wrap: balance">Made by <a href="https://x.com/orask" target="_blank" rel="noopener" style="color: #F0A274; text-underline-offset: 4px">Oras Al-Kubaisi</a> with the help of ChatGPT, Claude and GrokBot</p>
+</div>
+</footer>
+</div>
+</template>
+<script>!function(){var n,t,e,r,i,o,f,u,c,a,s,h,l,p,y,v,d,_="http://www.w3.org/2000/svg",w="http://www.w3.org/1999/xhtml",m=null,g=void 0,b={},k=[],x=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i,C=Array.isArray;function M(n,t){for(var e in t)n[e]=t[e];return n}function S(n){n&&n.parentNode&&n.parentNode.removeChild(n)}function $(t,e,r){var i,o,f,u={};for(f in e)"key"==f?i=e[f]:"ref"==f?o=e[f]:u[f]=e[f];if(arguments.length>2&&(u.children=arguments.length>3?n.call(arguments,2):r),"function"==typeof t&&t.defaultProps!=m)for(f in t.defaultProps)u[f]===g&&(u[f]=t.defaultProps[f]);return A(t,u,i,o,m)}function A(n,r,i,o,f){var u={type:n,props:r,key:i,ref:o,__k:m,__:m,__b:0,__e:m,__c:m,constructor:g,__v:f==m?++e:f,__i:-1,__u:0};return f==m&&t.vnode!=m&&t.vnode(u),u}function I(n){return n.children}function P(n,t){this.props=n,this.context=t}function E(n,t){if(t==m)return n.__?E(n.__,n.__i+1):m;for(var e;t<n.__k.length;t++)if((e=n.__k[t])!=m&&e.__e!=m)return e.__e;return"function"==typeof n.type?E(n):m}function F(n){if(n.__P&&n.__d){var e=n.__v,r=e.__e,i=[],o=[],f=M({},e);f.__v=e.__v+1,t.vnode&&t.vnode(f),B(n.__P,f,e,n.__n,n.__P.namespaceURI,32&e.__u?[r]:m,i,r==m?E(e):r,!!(32&e.__u),o),f.__v=e.__v,f.__.__k[f.__i]=f,G(i,f,o),e.__e=e.__=null,f.__e!=r&&H(f)}}function H(n){if((n=n.__)!=m&&n.__c!=m)return n.__e=n.__c.base=m,n.__k.some(function(t){if(t!=m&&t.__e!=m)return n.__e=n.__c.base=t.__e}),H(n)}function L(n){(!n.__d&&(n.__d=!0)&&i.push(n)&&!T.__r++||o!=t.debounceRendering)&&((o=t.debounceRendering)||f)(T)}function T(){try{for(var n,t=1;i.length;)i.length>t&&i.sort(u),n=i.shift(),t=i.length,F(n)}finally{i.length=T.__r=0}}function j(n,t,e,r,i,o,f,u,c,a,s){var h,l,p,y,v,d,_=r&&r.__k||k,w=t.length;for(c=O(e,t,_,c,w),h=0;h<w;h++)(p=e.__k[h])!=m&&(l=-1!=p.__i&&_[p.__i]||b,p.__i=h,d=B(n,p,l,i,o,f,u,c,a,s),y=p.__e,p.ref&&l.ref!=p.ref&&(l.ref&&Q(l.ref,m,p),s.push(p.ref,p.__c||y,p)),v==m&&y!=m&&(v=y),4&p.__u?(c=V(p,c,n),l.__e&&(l.__e=m)):"function"==typeof p.type&&d!==g?c=d:y&&(c=y.nextSibling),p.__u&=-7);return e.__e=v,c}function O(n,t,e,r,i){var o,f,u,c,a,s=e.length,h=s,l=0;for(n.__k=new Array(i),o=0;o<i;o++)(f=t[o])!=m&&"boolean"!=typeof f&&"function"!=typeof f?("string"==typeof f||"number"==typeof f||"bigint"==typeof f||f.constructor==String?f=n.__k[o]=A(m,f,m,m,m):C(f)?f=n.__k[o]=A(I,{children:f},m,m,m):f.constructor===g&&f.__b>0?f=n.__k[o]=A(f.type,f.props,f.key,f.ref?f.ref:m,f.__v):n.__k[o]=f,c=o+l,f.__=n,f.__b=n.__b+1,a=f.__i=z(f,e,c,h),u=m,-1!=a&&(h--,(u=e[a])&&(u.__u|=2)),u==m||u.__v==m?(-1==a&&(i>s?l--:i<s&&l++),"function"!=typeof f.type&&(f.__u|=4)):a!=c&&(a==c-1?l--:a==c+1?l++:(a>c?l--:l++,f.__u|=4))):n.__k[o]=m;if(h)for(o=0;o<s;o++)(u=e[o])!=m&&0==(2&u.__u)&&(u.__e==r&&(r=E(u)),U(u,u));return r}function V(n,t,e){var r,i;if("function"==typeof n.type){for(r=n.__k,i=0;r&&i<r.length;i++)r[i]&&(r[i].__=n,t=V(r[i],t,e));return t}n.__e!=t&&(t&&n.type&&!t.parentNode&&(t=E(n)),t=e.insertBefore(n.__e,t||m));do{t=t&&t.nextSibling}while(t!=m&&8==t.nodeType);return t}function z(n,t,e,r){var i,o,f,u=n.key,c=n.type,a=t[e],s=a!=m&&0==(2&a.__u);if(a===m&&null==u||s&&u==a.key&&c==a.type)return e;if(r>(s?1:0))for(i=e-1,o=e+1;i>=0||o<t.length;)if((a=t[f=i>=0?i--:o++])!=m&&0==(2&a.__u)&&u==a.key&&c==a.type)return f;return-1}function N(n,t,e){"-"==t[0]?n.setProperty(t,e==m?"":e):n[t]=e==m?"":"number"!=typeof e||x.test(t)?e:e+"px"}function R(n,t,e,r,i){var o,f;n:if("style"==t)if("string"==typeof e)n.style.cssText=e;else{if("string"==typeof r&&(n.style.cssText=r=""),r)for(t in r)e&&t in e||N(n.style,t,"");if(e)for(t in e)r&&e[t]==r[t]||N(n.style,t,e[t])}else if("o"==t[0]&&"n"==t[1])o=t!=(t=t.replace(h,"$1")),f=t.toLowerCase(),t=f in n||"onFocusOut"==t||"onFocusIn"==t?f.slice(2):t.slice(2),n.l||(n.l={}),n.l[t+o]=e,e?r?e[s]=r[s]:(e[s]=l,n.addEventListener(t,o?y:p,o)):n.removeEventListener(t,o?y:p,o);else{if(i==_)t=t.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if("width"!=t&&"height"!=t&&"href"!=t&&"list"!=t&&"form"!=t&&"tabIndex"!=t&&"download"!=t&&"rowSpan"!=t&&"colSpan"!=t&&"role"!=t&&"popover"!=t&&t in n)try{n[t]=e==m?"":e;break n}catch(n){}"function"==typeof e||(e==m||!1===e&&"-"!=t[4]?n.removeAttribute(t):n.setAttribute(t,"popover"==t&&1==e?"":e))}}function q(n){return function(e){if(this.l){var r=this.l[e.type+n];if(e[a]==m)e[a]=l++;else if(e[a]<r[s])return;return r(t.event?t.event(e):e)}}}function B(n,e,r,i,o,f,u,c,a,s){var h,l,p,y,v,d,_,w,b,x,$,A,F,H,L,T,O=e.type;if(e.constructor!==g)return m;128&r.__u&&(a=!!(32&r.__u),f=[c=e.__e=r.__e]),(h=t.__b)&&h(e);n:if("function"==typeof O){l=u.length;try{if(b=e.props,x=O.prototype&&O.prototype.render,$=(h=O.contextType)&&i[h.__c],A=h?$?$.props.value:h.__:i,r.__c?w=(p=e.__c=r.__c).__=p.__E:(x?e.__c=p=new O(b,A):(e.__c=p=new P(b,A),p.constructor=O,p.render=W),$&&$.sub(p),p.state||(p.state={}),p.__n=i,y=p.__d=!0,p.__h=[],p._sb=[]),x&&p.__s==m&&(p.__s=p.state),x&&O.getDerivedStateFromProps!=m&&(p.__s==p.state&&(p.__s=M({},p.__s)),M(p.__s,O.getDerivedStateFromProps(b,p.__s))),v=p.props,d=p.state,p.__v=e,y)x&&O.getDerivedStateFromProps==m&&p.componentWillMount!=m&&p.componentWillMount(),x&&p.componentDidMount!=m&&p.__h.push(p.componentDidMount);else{if(x&&O.getDerivedStateFromProps==m&&b!==v&&p.componentWillReceiveProps!=m&&p.componentWillReceiveProps(b,A),e.__v==r.__v||!p.__e&&p.shouldComponentUpdate!=m&&!1===p.shouldComponentUpdate(b,p.__s,A)){e.__v!=r.__v&&(p.props=b,p.state=p.__s,p.__d=!1),e.__e=r.__e,e.__k=r.__k,e.__k.some(function(n){n&&(n.__=e)}),k.push.apply(p.__h,p._sb),p._sb=[],p.__h.length&&u.push(p),c=E(r);break n}p.componentWillUpdate!=m&&p.componentWillUpdate(b,p.__s,A),x&&p.componentDidUpdate!=m&&p.__h.push(function(){p.componentDidUpdate(v,d,_)})}if(p.context=A,p.props=b,p.__P=n,p.__e=!1,F=t.__r,H=0,x)p.state=p.__s,p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),k.push.apply(p.__h,p._sb),p._sb=[];else do{p.__d=!1,F&&F(e),h=p.render(p.props,p.state,p.context),p.state=p.__s}while(p.__d&&++H<25);p.state=p.__s,p.getChildContext!=m&&(i=M(M({},i),p.getChildContext())),x&&!y&&p.getSnapshotBeforeUpdate!=m&&(_=p.getSnapshotBeforeUpdate(v,d)),L=h!=m&&h.type===I&&h.key==m?J(h.props.children):h,c=j(n,C(L)?L:[L],e,r,i,o,f,u,c,a,s),p.base=e.__e,e.__u&=-161,p.__h.length&&u.push(p),w&&(p.__E=p.__=m)}catch(n){if(u.length=l,e.__v=m,a||f!=m){if(n.then){for(e.__u|=a?160:128;c&&8==c.nodeType&&c.nextSibling;)c=c.nextSibling;f!=m&&(f[f.indexOf(c)]=m),e.__e=c}else if(f!=m)for(T=f.length;T--;)S(f[T])}else e.__e=r.__e;e.__k==m&&(e.__k=r.__k||[]),n.then||D(e),t.__e(n,e,r)}}else f==m&&e.__v==r.__v?(e.__k=r.__k,e.__e=r.__e):c=e.__e=K(r.__e,e,r,i,o,f,u,a,s);return(h=t.diffed)&&h(e),128&e.__u?void 0:c}function D(n){n&&(n.__c&&(n.__c.__e=!0),n.__k&&n.__k.some(D))}function G(n,e,r){for(var i=0;i<r.length;i++)Q(r[i],r[++i],r[++i]);t.__c&&t.__c(e,n),n.some(function(e){try{n=e.__h,e.__h=[],n.some(function(n){n.call(e)})}catch(n){t.__e(n,e.__v)}})}function J(n){return"object"!=typeof n||n==m||n.__b>0?n:C(n)?n.map(J):n.constructor!==g?null:M({},n)}function K(e,r,i,o,f,u,c,a,s){var h,l,p,y,v,d,k,x=i.props||b,M=r.props,$=r.type;if("svg"==$?f=_:"math"==$?f="http://www.w3.org/1998/Math/MathML":f||(f=w),u!=m)for(h=0;h<u.length;h++)if((v=u[h])&&"setAttribute"in v==!!$&&($?v.localName==$:3==v.nodeType)){e=v,u[h]=m;break}if(e==m){if($==m)return document.createTextNode(M);e=document.createElementNS(f,$,M.is&&M),a&&(t.__m&&t.__m(r,u),a=!1),u=m}if($==m)x===M||a&&e.data==M||(e.data=M);else{if(u="textarea"==$&&M.defaultValue!=m?m:u&&n.call(e.childNodes),!a&&u!=m)for(x={},h=0;h<e.attributes.length;h++)x[(v=e.attributes[h]).name]=v.value;for(h in x)v=x[h],"dangerouslySetInnerHTML"==h?p=v:"children"==h||h in M||"value"==h&&"defaultValue"in M||"checked"==h&&"defaultChecked"in M||R(e,h,m,v,f);for(h in M)v=M[h],"children"==h?y=v:"dangerouslySetInnerHTML"==h?l=v:"value"==h?d=v:"checked"==h?k=v:a&&"function"!=typeof v||x[h]===v||R(e,h,v,x[h],f);if(l)a||p&&(l.__html==p.__html||l.__html==e.innerHTML)||(e.innerHTML=l.__html),r.__k=[];else if(p&&(e.innerHTML=""),j("template"==r.type?e.content:e,C(y)?y:[y],r,i,o,"foreignObject"==$?w:f,u,c,u?u[0]:i.__k&&E(i,0),a,s),u!=m)for(h=u.length;h--;)S(u[h]);a&&"textarea"!=$||(h="value","progress"==$&&d==m?e.removeAttribute("value"):d!=g&&(d!==e[h]||"progress"==$&&!d||"option"==$&&d!=x[h])&&R(e,h,d,x[h],f),h="checked",k!=g&&k!=e[h]&&R(e,h,k,x[h],f))}return e}function Q(n,e,r){try{if("function"==typeof n){var i="function"==typeof n.__u;i&&n.__u(),i&&e==m||(n.__u=n(e))}else n.current=e}catch(n){t.__e(n,r)}}function U(n,e,r){var i,o;if(t.unmount&&t.unmount(n),(i=n.ref)&&(i.current&&i.current!=n.__e||Q(i,m,e)),(i=n.__c)!=m){if(i.componentWillUnmount)try{i.componentWillUnmount()}catch(n){t.__e(n,e)}i.base=i.__P=i.__n=m}if(i=n.__k)for(o=0;o<i.length;o++)i[o]&&U(i[o],e,r||"function"!=typeof n.type);r||S(n.__e),n.__c=n.__=n.__e=g}function W(n,t,e){return this.constructor(n,e)}function X(e,r,i){var o,f,u,c;r==document&&(r=document.documentElement),t.__&&t.__(e,r),f=(o="function"==typeof i)?m:i&&i.__k||r.__k,u=[],c=[],B(r,e=(!o&&i||r).__k=$(I,m,[e]),f||b,b,r.namespaceURI,!o&&i?[i]:f?m:r.firstChild?n.call(r.childNodes):m,u,!o&&i?i:f?f.__e:r.firstChild,o,c),G(u,e,c),e.props.children=m}n=k.slice,t={__e:function(n,t,e,r){for(var i,o,f;t=t.__;)if((i=t.__c)&&!i.__)try{if((o=i.constructor)&&o.getDerivedStateFromError!=m&&(i.setState(o.getDerivedStateFromError(n)),f=i.__d),i.componentDidCatch!=m&&(i.componentDidCatch(n,r||{}),f=i.__d),f)return i.__E=i}catch(t){n=t}throw n}},e=0,r=function(n){return n!=m&&n.constructor===g},P.prototype.setState=function(n,t){var e;e=this.__s!=m&&this.__s!=this.state?this.__s:this.__s=M({},this.state),"function"==typeof n&&(n=n(M({},e),this.props)),n&&M(e,n),n!=m&&this.__v&&(t&&this._sb.push(t),L(this))},P.prototype.forceUpdate=function(n){this.__v&&(this.__e=!0,n&&this.__h.push(n),L(this))},P.prototype.render=I,i=[],f="function"==typeof Promise?Promise.prototype.then.bind(Promise.resolve()):setTimeout,u=function(n,t){return n.__v.__b-t.__v.__b},T.__r=0,c=Math.random().toString(8),a="__d"+c,s="__a"+c,h=/(PointerCapture)$|Capture$/i,l=0,p=q(!1),y=q(!0),v=0,d={__proto__:null,render:X,hydrate:function n(t,e){X(t,e,n)},createElement:$,h:$,Fragment:I,createRef:function(){return{current:m}},isValidElement:r,Component:P,cloneElement:function(t,e,r){var i,o,f,u,c=M({},t.props);for(f in t.type&&t.type.defaultProps&&(u=t.type.defaultProps),e)"key"==f?i=e[f]:"ref"==f?o=e[f]:c[f]=e[f]===g&&u!=g?u[f]:e[f];return arguments.length>2&&(c.children=arguments.length>3?n.call(arguments,2):r),A(t.type,c,i||t.key,o||t.ref,m)},createContext:function(n){function t(n){var e,r;return this.getChildContext||(e=new Set,(r={})[t.__c]=this,this.getChildContext=function(){return r},this.componentWillUnmount=function(){e=m},this.shouldComponentUpdate=function(n){this.props.value!=n.value&&e.forEach(function(n){n.__e=!0,L(n)})},this.sub=function(n){e.add(n);var t=n.componentWillUnmount;n.componentWillUnmount=function(){e&&e.delete(n),t&&t.call(n)}}),n.children}return t.__c="__cC"+v++,t.__=n,t.Provider=t.__l=(t.Consumer=function(n,t){return n.children(t)}).contextType=t,t},toChildArray:function n(t,e){return e=e||[],t==m||"boolean"==typeof t||(C(t)?t.some(function(t){n(t,e)}):e.push(t)),e},options:t},typeof module<"u"?module.exports=d:self.preact=d}();
+
+</script>
+<script>
+
+const { h, render, Component: Base } = preact;
+const HOLE = /\{\{\s*([\w$.]+)\s*\}\}/g, WHOLE = /^\{\{\s*([\w$.]+)\s*\}\}$/;
+const get = (path, scope) => path.split('.').reduce((v, k) => (v == null ? v : v[k]), scope);
+const fill = (text, scope) => { const w = text.trim().match(WHOLE); return w ? get(w[1], scope) : text.replace(HOLE, (_, p) => get(p, scope) ?? ''); };
+const kids = (node, scope) => [...node.childNodes].map((n) => draw(n, scope));
+function draw(n, scope) {
+  if (n.nodeType === 3) return /^\s*$/.test(n.data) ? (n.data.includes('\n') ? null : ' ') : n.data.replace(HOLE, (_, p) => get(p, scope) ?? '');
+  if (n.nodeType !== 1) return null;
+  const tag = n.localName;
+  if (tag === 'sc-if') return get(n.getAttribute('value').match(WHOLE)[1], scope) ? h(preact.Fragment, null, kids(n, scope)) : null;
+  if (tag === 'sc-for') {
+    const as = n.getAttribute('as');
+    return (get(n.getAttribute('list').match(WHOLE)[1], scope) || []).map((item, i) => h(preact.Fragment, { key: item.key || item.id || i }, kids(n, { ...scope, [as]: item })));
+  }
+  const props = {};
+  for (const a of n.attributes) {
+    const name = a.name === 'onclick' ? 'onClick' : a.name === 'onchange' ? (tag === 'input' ? 'onInput' : 'onChange') : a.name;
+    props[name] = fill(a.value, scope);
+  }
+  return h(tag, props, kids(n, scope));
+}
+const view = document.getElementById('view').content;
+class DCLogic extends Base { render() { return kids(view, this.renderVals()); } }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { q: '', cat: '', shut: {}, story: Object.fromEntries([...Array(12)].map((_, i) => [i + '-0', true])), cur: 0, past: false, menu: false, copied: '' };
+  }
+  page() {
+    const url = 'https://orasik.github.io/ai-zeitgeist-2026/';
+    return { url, title: 'AI Zeitgeist 2026', text: 'AI Zeitgeist 2026: the year in AI, month by month' };
+  }
+  async copy() {
+    const { url } = this.page();
+    let ok = true;
+    try { await navigator.clipboard.writeText(url); } catch (e) {
+      const box = document.createElement('textarea');
+      box.value = url; box.style.position = 'fixed'; box.style.opacity = '0';
+      document.body.append(box); box.select(); ok = document.execCommand('copy'); box.remove();
+    }
+    this.setState({ copied: ok ? 'Copied' : 'Try again' });
+    clearTimeout(this._copied);
+    this._copied = setTimeout(() => this.setState({ copied: '' }), 2000);
+  }
+  async share() {
+    if (this.state.menu) return this.setState({ menu: false });
+    if (navigator.share) {
+      try { return await navigator.share(this.page()); } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    this.setState({ menu: true });
+  }
+  componentDidMount() {
+    this.track = () => {
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => {
+        this._raf = 0;
+        const top = document.getElementById('year');
+        if (!top) return;
+        const past = top.getBoundingClientRect().bottom < 0;
+        let cur = 0;
+        for (let i = 0; i < 12; i++) {
+          const el = document.getElementById('month-' + (i + 1));
+          if (el && el.getBoundingClientRect().top <= 160) cur = i;
+        }
+        if (past !== this.state.past || cur !== this.state.cur) this.setState({ past, cur });
+      });
+    };
+    window.addEventListener('scroll', this.track, { capture: true, passive: true });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.track, { capture: true });
+    cancelAnimationFrame(this._raf);
+  }
+  data() {
+    if (this._d) return this._d;
+    const C = { A: 'App', M: 'Model', D: 'Developer tool', C: 'Concept', T: 'Terminology', B: 'Business', O: 'Business model', N: 'News', X: 'Controversy', U: 'Culture', Q: 'Technique', V: 'Viral meme', H: 'Hardware', R: 'Research', K: 'Benchmark', E: 'Experiment', S: 'Social network' };
+    const raw = [
+["January","The rise of autonomous agents",[
+["A","OpenClaw","The personal assistant formerly called Clawdbot and Moltbot","30","On 30 January, the viral personal assistant got its third name. People could message it to carry out tasks on their own computers.","https://docs.openclaw.ai/lore"],
+["A","Clawdbot","OpenClaw’s original name","27","The original name behind OpenClaw. Demos of a personal assistant that could act on requests sent through chat apps spread across social media.","https://techcrunch.com/2026/01/27/everything-you-need-to-know-about-viral-personal-ai-assistant-clawdbot-now-moltbot/"],
+["S","Moltbook","A social network for AI agents","30","A Reddit-like forum where AI agents could post and reply drew human spectators. Their conversations sparked debate over how much autonomy the agents really had.","https://simonwillison.net/2026/Jan/30/moltbook/"],
+["Q","Ralph Wiggum","A Simpsons character inspires a coding loop","8w","A Simpsons character became shorthand for a coding trick. Give an agent the same task repeatedly and let each attempt build on the files left by the last one.","https://venturebeat.com/technology/how-ralph-wiggum-went-from-the-simpsons-to-the-biggest-name-in-ai-right-now"],
+["A","Claude Cowork","Claude takes on office tasks","12","On 12 January Anthropic showed how people could give Claude access to a folder and delegate office tasks like turning scattered files into a report.","https://www.youtube.com/watch?v=UAmKyyZ-b9E"],
+["D","Claude Code","A viral look inside its creator’s workflow","2","Creator Boris Cherny shared his everyday setup. Developers were especially interested in how he divided work across several simultaneous sessions.","https://venturebeat.com/technology/the-creator-of-claude-code-just-revealed-his-workflow-and-developers-are"],
+["M","Kimi K2.5","Moonshot combines vision and coding","27","Moonshot AI released its multimodal model on 27 January alongside a coding agent. It brought visual inputs and coding into the same workflow.","https://techcrunch.com/2026/01/27/chinas-moonshot-releases-a-new-open-source-model-kimi-k2-5-and-a-coding-agent/"],
+["A","Project Genie","Google opens up Genie 3 worlds","30","Google let people explore worlds generated from prompts. Shares in several game companies fell as investors weighed the implications for game creation.","https://www.reuters.com/business/videogame-stocks-slide-googles-ai-model-that-turns-prompts-into-playable-worlds-2026-01-30/"],
+["D","Agent Skills","Portable instructions for AI agents","22w","Developers packaged repeatable tasks in folders they could share across assistants. Vercel’s skills.sh made those packages easier to discover.","G"],
+["N","Gemini-powered Siri","Apple picks Google for its Siri upgrade","12","Apple and Google announced a partnership to underpin future Apple Intelligence features. The agreement put Gemini inside the conversation about Siri’s future.","https://www.reuters.com/business/google-apple-enter-into-multi-year-ai-deal-gemini-models-2026-01-12/"],
+["T","Slopacolypse","The fear of a web flooded with AI filler","0","The mash-up of slop and apocalypse captured frustration with endless cheap posts, images and videos crowding out original work.","https://pubmed.ncbi.nlm.nih.gov/41477903/"],
+["C","Context graphs","A record of why decisions were made","0","A database might say a discount was approved. A context graph could also preserve the exception, the approver and the previous cases that informed it.","https://www.verdantix.com/expertise/blog/context-graphs--transformational-architecture-or-familiar-ai-hype"],
+["D","Gas Town","Steve Yegge’s town of coding agents","0","Yegge assigned agents named roles and organised their work like a town. The project explored what happens when one developer manages a whole team of assistants.","https://www.yegge.ai/gastown"],
+["D","MCP Apps","Interactive tools inside a chat","29w","The Model Context Protocol gained a way to embed interfaces. An assistant could return an interactive chart or form alongside its answer.","G"],
+["M","Trinity Large","Arcee’s large open-weight language model","29w","Arcee joined the open model race with a mixture of experts design that activates only part of the network for each token.","G"],
+["A","Moltbot","The short-lived name between Clawdbot and OpenClaw","27","On 27 January, Clawdbot became Moltbot. The lobster mascot inspired the idea of shedding a shell. Three days later the project became OpenClaw.","https://docs.openclaw.ai/lore"],
+["T","Ralph Loop","Coding agents that retry until the job is done","0","The loop behind Ralph Wiggum keeps sending the agent back to work until it meets a stopping condition. That made defining “done” a central part of the prompt.","https://venturebeat.com/technology/how-ralph-wiggum-went-from-the-simpsons-to-the-biggest-name-in-ai-right-now"],
+["C","Parallel Agents","Several coding sessions running side by side","2","Cherny’s 2 January thread showed five Claude sessions running in separate terminal tabs. While one worked, he could review another.","https://xunroll.com/thread/2007179832300581177"],
+["C","Agent Swarm","Multiple agents tackle one big task","0","Kimi introduced a mode where a lead agent splits a large task into smaller jobs, assigns them to other agents and combines their results.","https://www.kimi.com/en/help/agent/agent-swarm"],
+["C","World Models","AI scenes that respond as you move","30","Project Genie showed what happens when a model predicts how a scene changes as you move through it. Viewers could steer the action themselves.","https://www.reuters.com/business/videogame-stocks-slide-googles-ai-model-that-turns-prompts-into-playable-worlds-2026-01-30/"],
+["A","ChatGPT Health","A dedicated space for health questions","7","On 7 January OpenAI announced a dedicated space where users could connect health records and wellness apps to put their questions in context.","https://openai.com/index/introducing-chatgpt-health/"],
+["O","ChatGPT Ads","OpenAI announces advertising tests","16","OpenAI announced plans to test ads in the US. The prospect of sponsored placements alongside answers raised questions about trust.","https://techcrunch.com/2026/01/16/chatgpt-users-are-about-to-get-hit-with-targeted-ads/"],
+["C","Personal Intelligence","Google connects Search to Gmail and Photos","22","Google brought personalisation to Search’s AI Mode. With permission, it could draw on Gmail and Google Photos to tailor suggestions.","https://techcrunch.com/2026/01/22/googles-ai-mode-can-now-tap-into-your-gmail-and-photos-to-provide-tailored-responses/"],
+["C","Physical AI","AI for robots and vehicles","5","At CES, NVIDIA showed how models could help robots and vehicles interpret their surroundings and choose how to move.","https://blogs.nvidia.com/blog/2026-ces-special-presentation/"],
+["H","Vera Rubin","NVIDIA’s next AI computing platform","5","NVIDIA used CES to showcase its next computing platform, pairing Vera CPUs with Rubin GPUs to run large AI workloads.","https://blogs.nvidia.com/blog/2026-ces-special-presentation/"],
+["A","Higgsfield","An AI video startup reaches $1.3 billion","15","The AI video startup reached a $1.3 billion valuation in January. Its tools let creators and marketing teams generate and edit video.","https://techcrunch.com/2026/01/15/ai-video-startup-higgsfield-founded-by-ex-snap-exec-lands-1-3b-valuation/"],
+["X","Grok Deepfakes","Backlash over non-consensual bikini deepfakes","0","Reports of people using Grok on X to create non-consensual sexualised images prompted international scrutiny of image safeguards.","https://www.investing.com/news/world-news/elon-musks-grok-ai-floods-x-with-sexualized-photos-of-women-and-minors-4428537"],
+["V","How I Treat You","A viral prompt about how people treat AI","0","People asked ChatGPT to draw how they treated it, then shared the results. The contrast between cosy companionship and exhausted robots became the joke.","https://www.moneycontrol.com/world/create-an-image-of-how-you-treat-me-the-chatgpt-trend-turning-ai-into-a-mirror-article-13781302.html"]]],
+["February","Taste, harnesses and teams of agents",[
+["M","Claude Opus 4.6","Claude Code gains agent teams","5w","Claude Code gained agent teams. One session could divide a project among teammates while Opus gained room to read much larger codebases.","https://www.anthropic.com/news/claude-opus-4-6 T:Claude%20Opus%204.6"],
+["V","ChatGPT caricatures","AI portraits based on your job","0","People asked ChatGPT to draw them at work using what it knew about them. The trend doubled as a revealing test of personalisation.","https://www.fastcompany.com/91487696/chatgpt-caricature-trend-tiktok-ai-generated-pictures"],
+["C","Taste","Creative judgement becomes a meme","0","A debate on X turned design judgement into a meme. If generating ten versions is easy, who knows which one is worth shipping?","https://www.businessinsider.com/taste-new-core-skill-ai-debate-memes-2026-2"],
+["Q","Harness engineering","Designing the tools and checks around an agent","0","OpenAI described the work around a coding model. Clear instructions, tests and feedback loops helped an agent find and correct its own mistakes.","https://openai.com/index/harness-engineering/"],
+["M","GPT-5.3-Codex","OpenAI’s coding model helps debug its own training","5w","OpenAI said early versions helped debug their own training. That gave developers a concrete example of AI helping build the next generation of coding tools.","T:GPT-5.3-Codex"],
+["M","Seedance 2.0","ByteDance combines video, images and sound","12w","ByteDance’s video generator let creators combine reference clips, images and sound. Demos showed how much control a creator could get over motion and framing.","https://seed.bytedance.com/en/blog/official-launch-of-seedance-2-0 T:Seedance%202.0"],
+["A","Perplexity Computer","One assistant coordinates several models","26w","Perplexity put several models behind one assistant. A user could hand over a research project and let the system divide the work.","https://www.perplexity.ai/changelog/what-we-shipped---february-27-2026 T:Perplexity%20Computer"],
+["U","Something Big Is Happening","Matt Shumer’s viral essay about work","0","Shumer described how coding tools changed his working day and argued that other professions could soon experience similar disruption.","https://somethingbig.ai/something-big-is-happening"],
+["T","SaaSpocalypse","AI fears shake software stocks","0","Investors questioned the economics of charging for every employee who uses an app if a few agents could do the same work.","https://kycombinator.beehiiv.com/p/the-distill-the-saaspocalypse"],
+["X","Anthropic vs Pentagon","A dispute over military uses of Claude","0","Negotiations put the spotlight on who sets limits on autonomous weapons and domestic surveillance when governments buy AI.","https://www.everycrsreport.com/files/2026-10-05_IN12669_7a44e0aea070fe962383fee036b729459f440fe0.pdf#page=1"],
+["U","QuitGPT","An organised push to cancel ChatGPT","10","Campaigners urged subscribers to use cancellations as a political signal. The movement grew further after the Pentagon deal.","https://www.technologyreview.com/2026/02/10/1132577/a-quitgpt-campaign-is-urging-people-to-cancel-chatgpt-subscriptions/"],
+["T","Agentic engineering","Engineers supervise code written by agents","0","The term emphasised the work around generation. Engineers specify behaviour, organise tasks, review changes and test the result.","G"],
+["U","Super Bowl AI ad feud","Anthropic mocks ads in chatbots","7","Commercials interrupted helpful answers with awkward sales pitches. OpenAI disputed the portrayal of its plans for advertising.","https://www.reuters.com/business/media-telecom/anthropic-buys-super-bowl-ads-slap-openai-selling-ads-chatgpt-2026-02-07/"],
+["V","Car wash test","Should you walk or drive 50 metres?","0","Chatbots recommending a short walk missed the obvious catch. The car needs to get to the wash too.","https://opper.ai/blog/car-wash-test"],
+["B","SpaceX–xAI merger","SpaceX acquires Musk’s AI company","2","The acquisition brought Grok and the rocket company under one corporate roof ahead of the SpaceX listing.","https://www.reuters.com/business/musks-spacex-merge-with-xai-combined-valuation-125-trillion-bloomberg-news-2026-02-02/"],
+["T","Claws","The nickname for personal AI agents","0","OpenClaw’s name became shorthand for assistants that can run continuously, use personal tools and take requests through messaging apps.","G"],
+["M","Nano Banana 2","Faster image editing from Google","26w","Google brought faster image generation to its popular editing tool, making it easier to try several versions of the same idea.","https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/ T:Nano%20Banana%202"],
+["M","Gemini 3.1 Pro","Gemini tackles unfamiliar puzzles","19w","Google’s reasoning update drew attention for its performance on unfamiliar visual puzzles without a corresponding price increase.","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/ T:Gemini%203.1%20Pro"],
+["D","Codex App","A desktop hub for coding agents","5w","OpenAI gave parallel coding agents their own desktop app. Developers could review several changes side by side in separate workspaces.","https://openai.com/index/introducing-the-codex-app/ T:Codex%20App"],
+["M","Lyria 3","Make music from a photo or prompt","19w","Music generation came to Gemini. People could use a photo or a few words to describe the mood of a short song.","https://blog.google/intl/en-ie/products/lyria-3/ T:Lyria%203"],
+["C","WebMCP","Websites tell agents what they can do","9","Chrome previewed a way for websites to tell an agent which actions they support, sparing it the guesswork of locating buttons on a page.","https://x.com/firt/status/2020903127428313461 T:WebMCP%20(Chrome%20146)"],
+["M","GLM-5","Z.ai releases a downloadable coding model","11","Z.ai released downloadable weights for a model aimed at longer engineering jobs, giving teams another option for running a coding assistant themselves.","https://www.reuters.com/technology/chinas-ai-startup-zhipu-releases-new-flagship-model-glm-5-2026-02-11/ T:GLM-5"],
+["M","Grok 4.20","Four agents compare answers","19w","The unusual version number came with a four-agent approach. Several agents could compare their answers before the user saw a response.","T:Grok%204.20"],
+["D","Remote Control","Control Claude Code from your phone","26w","Claude Code users could leave a session running on a computer and check in from a phone without moving their files.","https://www.techradar.com/pro/anthropic-reveals-remote-control-a-mobile-version-of-claude-code-to-keep-you-productive-on-the-move T:Claude%20Code%20Remote%20Control%20%26%20Memory"]]],
+["March","Agents take the controls",[
+["M","GPT-5.4","Coding and computer control in one model","5","OpenAI brought coding, reasoning and computer control together. A single task could involve writing a script and checking its output in a desktop app.","https://x.com/OpenAI/status/2029620619743219811 T:GPT-5.4"],
+["N","Moltbook acquisition","Meta buys the social network for bots","10","Meta acquired the agent social network that had taken off in January. Reports of people posing as bots had complicated the story of its popularity.","https://techcrunch.com/2026/03/10/meta-acquired-moltbook-the-ai-agent-social-network-that-went-viral-because-of-fake-posts/"],
+["V","Yassified","Gamers mock AI beauty filters","19","Gamers applied the beauty-filter joke to NVIDIA’s DLSS 5 demos. Exaggerated before-and-after images mocked the changes to familiar characters.","https://www.euronews.com/2026/03/19/yassified-graphics-and-uncanny-faces-gamers-turn-nvidias-dlss-5-reveal-into-a-meme-storm"],
+["X","QuitGPT","Users protest OpenAI’s Pentagon deal","2","A boycott campaign gained momentum after OpenAI’s Pentagon agreement. Some users shared their subscription cancellations as a form of protest.","https://www.euronews.com/2026/03/02/cancel-chatgpt-ai-boycott-surges-after-openai-pentagon-military-deal"],
+["D","NemoClaw","NVIDIA adds controls to OpenClaw","19w","NVIDIA introduced a way to run OpenClaw with controls over file and network access. Businesses could experiment with personal agents inside defined boundaries.","https://nvidianews.nvidia.com/news/nvidia-announces-nemoclaw T:NemoClaw"],
+["M","Composer 2","Cursor competes on coding costs","19w","Cursor’s coding model drew comparisons with larger rivals over the cost of completing a task inside an editor.","https://cursor.com/blog/composer-2 T:Composer%202"],
+["C","Computer use","Claude operates Mac apps directly","26w","Anthropic showed Claude operating Mac applications through the screen. That opened up workflows in software with no dedicated integration.","https://venturebeat.com/technology/anthropics-claude-can-now-control-your-mac-escalating-the-fight-to-build-ai T:Claude%20computer%20use%20(Cowork%20%2B%20Claude%20Code)"],
+["N","Claude reaches No. 1","Claude overtakes ChatGPT on the US App Store","0","The military contract dispute drew new attention to Claude. The chart measured app downloads, a different measure from total active users.","https://tech.yahoo.com/ai/claude/articles/anthropic-claude-rises-no-2-210506130.html"],
+["N","Sora shutdown","OpenAI announces the end of its video app","0","The announcement surprised creators who had used Sora to share generated clips. It raised questions about the cost of running a social video generator.","https://apnews.com/article/c60de960536923f33edc04b92ddbe1cd"],
+["N","Claude Code leak","Internal code appears in a public release","0","An accidental inclusion in a software package exposed implementation details and sparked discussion of how the assistant works.","https://venturebeat.com/ai/claude-codes-source-code-appears-to-have-leaked-heres-what-we-know"],
+["V","Fruit Love Island","A dating show starring talking fruit","0","TikTok viewers followed the romantic rivalries of AI-generated fruit characters. Episodes spread in March and drew international coverage in April.","https://knowyourmeme.com/memes/ai-fruit-love-island"],
+["U","OpenClaw in China","Local tech hubs embrace the lobster","9","Installation events and local support programmes helped people try the assistant while security concerns followed its rapid adoption.","https://www.reuters.com/world/asia-pacific/chinas-shenzhen-backs-openclaw-ai-with-subsidies-despite-beijings-security-2026-03-09/"],
+["C","Taste","Choosing which AI output deserves to ship","0","The February meme carried into design discussions. When generating alternatives costs little, the difficult part is spotting the one that suits a real audience.","G"],
+["N","Mythos leak","An early glimpse of Anthropic’s next model","26","Material about an unreleased model surfaced before Anthropic formally introduced Mythos Preview in April.","https://fortune.com/2026/03/26/anthropic-says-testing-mythos-powerful-new-ai-model-after-data-leak-reveals-its-existence-step-change-in-capabilities/"],
+["T","MCP is dead","Developers debate command lines versus MCP","0","Some developers preferred familiar shell commands to dedicated tool servers. Others pointed to the benefits of standardised integrations.","https://mcpobservatory.com/articles/mcp-vs-cli-is-mcp-dead"],
+["B","Astral deal","OpenAI moves to acquire Python tooling company","19w","Astral makes uv and Ruff. The deal brought the maintainers of widely used Python tools closer to the team building Codex.","G"],
+["M","Mistral Small 4","One compact model for reasoning and coding","19w","Mistral combined capabilities previously split across specialist models, giving developers a single option for text, images and programming.","G"],
+["Q","Vibe porting","Rewriting software in another language with AI","0","Developers supplied an existing implementation as a reference and used tests to check whether the new version behaved the same way.","G"],
+["D","Git worktrees","Separate working folders for parallel agents","0","A feature long familiar to Git users gained a new audience. Different agents could edit separate branches without overwriting one another.","G"],
+["X","DLSS 5","AI lighting divides game developers","19w","NVIDIA showed AI changing light and materials in games. The dramatic difference between frames raised a question about who controls the final look.","https://nvidianews.nvidia.com/news/nvidia-dlss-5-delivers-ai-powered-breakthrough-in-visual-fidelity-for-games T:DLSS%205"],
+["D","Autoresearch","Karpathy automates overnight experiments","13w","Andrej Karpathy shared a loop that edits training code, runs an experiment and keeps improvements. Developers could wake up to a log of overnight trials.","https://github.com/karpathy/autoresearch T:AutoResearcher"],
+["K","ARC-AGI-3","Puzzles that come without instructions","25","The new test dropped models into interactive puzzles without instructions. Discovering the rules was part of the challenge.","https://x.com/arcprize/status/2036860080541589529 T:ARC-AGI-3"],
+["Q","TurboQuant","Google compresses memory for long chats","26w","Google researchers showed how to compress the memory used to track earlier tokens. That memory can become a bottleneck in long conversations.","https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/ T:TurboQuant"],
+["D","Workspace CLI","Google apps from the command line","4","Google Workspace got a command-line interface, giving scripts and agents a shared way to work with files, calendars and mail.","https://x.com/addyosmani/status/2029372736267805081 T:Google%20Workspace%20CLI"],
+["D","Symphony","Turn issue tickets into coding jobs","5w","OpenAI shared a system that turns issue tracker tickets into coding jobs. Each agent gets a separate workspace to work through its assignment.","https://github.com/openai/symphony T:Symphony"],
+["K","Bullshit Bench","Testing whether AI calls out nonsense","5w","Peter Gostev tested whether models would challenge a question built on nonsense or confidently explain a false premise.","T:BullShit%20Bench"],
+["A","Paperclip","An org chart for AI agents","13w","This open-source project borrowed the structure of a company to organise agents, giving them roles, reporting lines and budgets.","https://github.com/paperclipai/paperclip T:Paperclip.ing"]]],
+["April","From frontier labs to fruit on TikTok",[
+["M","Claude Mythos","Project Glasswing limits early access to Mythos","9w","Anthropic limited access to its new model after seeing what it could do in security testing. Who should get early access became part of the launch story.","https://www-cdn.anthropic.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5/Claude%20Mythos%20Preview%20System%20Card.pdf#page=1 T:Claude%20Mythos"],
+["V","Fruit Love Island","AI fruit contestants find TikTok fame","4","A TikTok dating series cast animated fruit as contestants. Millions watched the AI-generated episodes and followed the unfolding relationships.","https://www.rte.ie/entertainment/2026/0404/1566709-fruit-love-island-goes-viral-on-tiktok/"],
+["M","GPT-5.5","OpenAI’s “Spud” tackles multi-step tasks","23w","OpenAI pitched the model for work that spans several tools. The practical question was how much of a complicated assignment it could finish between check-ins.","https://openai.com/index/introducing-gpt-5-5/ T:GPT-5.5"],
+["M","DeepSeek V4","DeepSeek takes on large codebases","30w","DeepSeek used a mix of attention techniques to handle very long inputs. Entire codebases became a useful test of how well it could find relevant details.","https://www.deepseek.com/en/news/v4-preview/ T:DeepSeek%20V4"],
+["M","Muse Spark","Meta’s new AI lab debuts its first model","9w","Meta unveiled the first model from its new Superintelligence Labs, giving people a first look at the team’s direction for Meta AI.","https://ai.meta.com/blog/introducing-muse-spark-msl/ T:Muse%20Spark"],
+["A","Hermes Agent","A personal assistant that builds its own skills","0","Nous Research’s open-source assistant could save useful procedures for future tasks. Its growing audience invited comparisons with OpenClaw.","https://github.com/nousresearch/hermes-agent/releases"],
+["X","Claude Code Pro scare","A pricing test raises fears of losing access","0","Changes to plan descriptions made subscribers wonder if Claude Code would disappear from Pro. The test did not establish a universal removal.","https://thenewstack.io/anthropic-claude-code-limits/"],
+["M","Kimi K2.6","Moonshot updates its coding and swarm model","23w","The update extended Kimi’s approach to longer software projects where agents work on several parts of a request together.","G"],
+["B","SpaceX–Cursor option","SpaceX secures an option to buy Cursor","21","The April agreement gave SpaceX a choice about acquiring the code editor. The companies moved towards the full deal in June.","https://www.reuters.com/technology/spacex-says-it-has-option-acquire-startup-cursor-60-billion-2026-04-21/"],
+["C","Agent memory","Assistants carry lessons between sessions","0","A saved preference or project decision can spare a user from repeating context. The harder question is deciding what the agent should forget.","G"],
+["A","Claude Design","Turn a brief into a working prototype","23w","Anthropic let people turn a brief into a prototype or slide deck and refine it through conversation. Designers could see how Claude handled a visual brief.","https://www.anthropic.com/news/claude-design-anthropic-labs T:Claude%20Design"],
+["M","ChatGPT Images 2.0","GPT Image 2 catches on in India","30","Image generation caught on particularly strongly in India. TechCrunch reported that the jump in usage varied widely between markets.","https://techcrunch.com/2026/04/30/chatgpt-images-2-0-is-a-hit-in-india-but-not-a-big-winner-elsewhere-yet/ T:GPT-Image-2"],
+["M","Gemma 4","Google releases downloadable model weights","2w","Google released downloadable models under the Apache 2.0 licence, opening up more ways to adapt and distribute them.","https://huggingface.co/collections/google/gemma-4 T:Gemma%204"],
+["M","HappyHorse","A mystery video model wins blind votes","9w","A mysterious name climbed the video rankings in blind comparisons, where viewers picked a favourite clip before learning which system made it.","https://www.yicaiglobal.com/news/chinas-alibaba-token-hub-is-behind-mysterious-new-ai-video-model-happyhorse T:HappyHorse-1.0"],
+["M","Claude Opus 4.7","Extra reasoning time for difficult code","16w","Anthropic introduced an extra-high effort setting, letting developers spend more time on difficult coding tasks while keeping routine ones quicker.","https://www.anthropic.com/news/claude-opus-4-7 T:Claude%20Opus%204.7"],
+["D","Cursor 3","An editor built around agent teams","2w","Cursor redesigned its editor around supervising several agents. The central view became a queue of work in progress.","https://cursor.com/blog/cursor-3 T:Cursor%203"],
+["E","Talkie","A model raised on pre-1930 writing","30w","Researchers trained a language model on writing from before 1930. Asking it about the modern world became a way to explore what it could infer.","T:Talkie"],
+["D","Claude Code Routines","Cloud coding jobs on a schedule","16w","Developers could schedule a cloud coding session or trigger one from an event, even with their laptop closed.","https://claude.com/resources/articles/introducing-routines-in-claude-code T:Claude%20Code%20Routines"]]],
+["May","A personal agent in your pocket",[
+["M","Gemini Omni","Edit video through conversation","21w","Google demonstrated conversational video editing. A creator could describe a change to a shot and keep refining the clip in the same chat.","https://deepmind.google/models/gemini-omni/ T:Gemini%20Omni"],
+["T","Tokenmaxxing","When AI usage becomes a workplace score","13","Some workers treated the number of AI tokens they used as a score. The term captured the absurdity of measuring productivity by how much a tool consumes.","https://www.axios.com/2026/05/13/tokenmaxxer-ai-claude-code-codex"],
+["A","Gemini Spark","Google’s assistant works between chats","19","Google previewed a personal agent designed to keep working between conversations and surface updates before the user asks again.","https://x.com/newsfromgoogle/status/2056862792691728546 T:Gemini%20Spark"],
+["M","Claude Opus 4.8","Claude tackles large software migrations","28w","Anthropic paired the model with new ways to coordinate coding agents. Large software migrations became a showcase for the combination.","https://www.anthropic.com/news/claude-opus-4-8 T:Claude%20Opus%204.8"],
+["D","Antigravity 2.0","Google’s workspace for coding agents","19","Google updated its coding workspace to coordinate agents across projects, making it a prominent example of what developers call a harness.","https://x.com/sundarpichai/status/2056796896195469476 T:Antigravity%202.0"],
+["N","Google I/O","Google pitches the agentic Gemini era","19","Across Search, developer tools and personal assistants, Google demonstrated Gemini following requests through several steps.","https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-collection/"],
+["N","Musk v OpenAI","The court dismisses Musk’s claims","0","The lawsuit challenged OpenAI’s shift away from its original nonprofit vision. Timing was central to the outcome.","https://apnews.com/article/0b9b0bfaffe96f2c930341f52dfe4f8c"],
+["R","Erdős maths result","An OpenAI model challenges a geometry conjecture","21w","The question asks how many pairs of points can sit exactly one unit apart. A counterexample overturned a long-standing prediction.","https://openai.com/index/model-disproves-discrete-geometry-conjecture/"],
+["C","Managed agents","AI labs host the agent infrastructure","0","Teams could hand off the work of running sessions, isolating tools and retaining state while building their application.","https://claude.com/resources/articles/claude-managed-agents"],
+["B","Anthropic at $965B","A funding round puts a trillion in sight","0","Anthropic announced a $65 billion Series H. The resulting private valuation became a reference point for its later public offering.","https://www.anthropic.com/news/series-h"],
+["D","OpenAI Daybreak","AI tools for defensive security teams","14w","OpenAI brought together tools for finding and fixing software problems before they could affect users.","G"],
+["M","Interaction Models","Thinking Machines debuts real-time AI","14w","Mira Murati’s lab demonstrated a model designed to respond to changing inputs during a live exchange.","G"],
+["A","Project Luxo","Runway helps solo creators make short films","28w","Runway focused on the whole filmmaking process, including how creators carry a story and its characters from shot to shot.","G"],
+["M","Bonsai Image 4B","Image generation with 1-bit weights","28w","PrismML compressed a diffusion model to bring image creation within reach of devices with very little memory.","G"],
+["T","AI token inflation","Agents consume more tokens per assignment","0","A cheap individual prompt can become an expensive job once an agent starts rereading files, retrying steps and coordinating helpers.","G"],
+["D","Codex Mobile","Check coding jobs from your phone","14","ChatGPT’s phone apps gave developers a way to check progress and respond to coding agents while away from their desks.","https://x.com/OpenAI/status/2055016850849993072 T:Codex%20Mobile"],
+["Q","Dynamic Workflows","Claude splits up work as it goes","28w","Claude Code could divide a large job into smaller assignments as it discovered the work involved. A code migration illustrated why that mattered.","T:Dynamic%20Workflows%20in%20Claude%20Code"],
+["D","Grok Build","xAI brings coding to the terminal","21w","xAI opened a beta for a terminal coding assistant. The name would return in November with a much broader remit.","https://grok.com/news/grok-build-cli T:Grok%20Build"],
+["A","Universal Cart","One shopping basket across Google services","27","Google presented a shopping cart that could travel across its services. Shared checkout and payment protocols were part of the pitch for shopping agents.","https://x.com/Google/status/2059673635967701068 T:Universal%20Cart%20%2F%20AP2%20%2F%20UCP"],
+["M","Gemini 3.5 Flash","The model behind Google’s new Search tools","19","Google made Flash central to its I/O announcements, showing how a fast model could power repeated steps in Search and other products.","https://x.com/officiallogank/status/2056792266514329914 T:Gemini%203.5%20Flash"],
+["D","Hermes Agent","An OpenClaw rival gains computer control","11","Nous Research’s assistant gained computer control and climbed OpenRouter’s command-line usage rankings, inviting comparisons with OpenClaw.","https://x.com/Teknium/status/2053961675985113404 T:Hermes%20CLI%20agent"],
+["Q","/goal","Let an agent work towards a target","14w","A short command turned the Ralph Loop idea into a feature. Give the assistant an outcome and let it continue checking its progress.","T:%2Fgoal%20command"],
+["C","Agentic Search","Google follows up on searches in the background","19","Google showed Search following a request in the background, moving beyond answering a query in the moment.","https://x.com/sundarpichai/status/2056796905301299288 T:Google%20Search%20agentic%20capabilities"]]],
+["June","Who controls an autonomous agent?",[
+["M","Claude Fable 5","The Fable 5 ban interrupts access","12","A US restriction interrupted access to Fable and Mythos. People who relied on the models faced a practical question about what to use during the pause.","https://www.anthropic.com/news/fable-mythos-access T:Claude%20Fable%2FMythos%20access%20restriction"],
+["T","Loops","Loop engineering goes mainstream","22","The Ralph Loop idea spread beyond coding circles. People started asking which recurring jobs an agent could keep doing and checking without another prompt.","https://techcrunch.com/2026/06/22/the-ai-world-is-getting-loopy/"],
+["M","Kimi K2.7 Code","Moonshot releases coding model weights","4w","Moonshot released the weights for a coding model aimed at agents that plan, edit files and run tests over many steps.","https://huggingface.co/moonshotai/Kimi-K2.7-Code T:Kimi%20K2.7%20Code"],
+["M","MiniMax M3","A million tokens of project history","4w","A million-token window gave developers a way to put a long project history and a large collection of files into the same coding session.","https://fireworks.ai/blog/minimax-m3 T:MiniMax%20M3"],
+["M","Grok Imagine 1.5","Faster video with built-in audio","18w","xAI accelerated video generation and included native sound, reducing the need to build an audio track separately.","https://grok.com/news/grok-imagine-video-1-5 T:Grok%20Imagine%20Video%201.5"],
+["A","Siri AI","Apple shows a more personal Siri","0","Apple demonstrated an assistant that could draw on personal context and act across apps, following the January Gemini partnership.","https://www.apple.com/uk/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/"],
+["B","SpaceX IPO","The company behind xAI goes public","0","After the xAI acquisition, the offering gave public investors exposure to both the space business and its AI operations.","https://ir.spacex.com/updates/releases-details/2026/Space-Exploration-Technologies-Corp--Announces-Closing-of-Initial-Public-Offering-Including-Full-Exercise-of-Underwriters-Option-to-Purchase-Additional-Shares-2026-RgoR-Y1Vwh/default.aspx"],
+["M","GPT-5.6 preview","OpenAI previews Sol before wider access","0","The limited preview introduced the next generation to selected users before the broader July rollout.","https://openai.com/index/previewing-gpt-5-6-sol/"],
+["A","ChatGPT Sites","Build and publish sites in a conversation","0","Users could describe an interface and ask ChatGPT to make and revise a working site, including interactive tools.","https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites"],
+["T","Prompt debt","Old instructions become hard to maintain","22","One-off fixes accumulate in long prompts. A later edit can break a forgotten exception and nobody remembers which instruction mattered.","https://erikvancraddock.com/posts/2026-06-22-the-problem-is-prompt-debt-html"],
+["T","Tokenmaxxing","The race to log the most AI usage","0","The debate continued as teams compared agent activity. High consumption could reflect complex work or a loop that never finished.","G"],
+["M","GLM-5.2","Z.ai updates its coding model","18w","The GLM family continued competing for developers who wanted models capable of sustained software work.","G"],
+["H","Jalapeno","OpenAI and Broadcom design a custom chip","25w","The inference chip targeted the cost of serving model responses to users after training.","G"],
+["M","MAI-Thinking-1","Microsoft introduces its own reasoning model","4w","Microsoft’s in-house model gave the company another option for tasks requiring several reasoning steps.","G"],
+["M","Nemotron 3 Ultra","NVIDIA scales up its agent model family","4w","Ultra aimed at long, tool-heavy assignments where the model has to keep track of many intermediate results.","G"],
+["D","Sakana AI Fugu","A router that checks other models’ work","25w","Fugu could reformulate a question, delegate it to different models and compare the answers before returning a result.","G"],
+["A","Hermes Desktop","A desktop home for Hermes Agent","4","Nous Research brought its agent to Mac, Windows and Linux in a desktop interface, making it accessible outside the terminal.","https://gigazine.net/gsc_news/en/20260604-hermes-desktop-agent-ai/ T:Hermes%20Desktop"],
+["H","RTX Spark","NVIDIA brings local AI to PCs","4w","NVIDIA paired Arm processing with Blackwell graphics for PCs designed to run AI workloads locally.","https://www.tomshardware.com/laptops/nvidia-unveils-rtx-spark-superchip-at-computex-2026-new-platform-promises-to-turn-windows-into-an-agentic-ai-os-with-arm-cpu-blackwell-gpu-and-128gb-unified-memory T:RTX%20Spark"],
+["B","Cursor deal","SpaceX agrees to buy Cursor for $60 billion","16","After securing an option in April, SpaceX agreed in June to acquire Anysphere, the company behind Cursor. The agreement put a price on the editor where developers work alongside AI agents.","https://www.reuters.com/legal/transactional/spacex-buy-anysphere-60-billion-2026-06-16/ T:Cursor%20acquisition"],
+["A","Claude Tag","A persistent Claude teammate in Slack","23","Anthropic introduced a persistent Slack teammate. Colleagues could bring Claude into the channel where a project was already being discussed.","https://x.com/claudeai/status/2069468693017268244 T:Claude%20Tag"],
+["D","Aria","An assistant for running experiments","29","Weights & Biases made its research assistant generally available, giving teams a way to delegate experiments and inspect the results.","https://www.coreweave.com/news/coreweave-aria-launches-as-an-ai-research-and-iteration-agent-with-autonomous-research-and-collaborative-intelligence T:Aria"],
+["D","HiveMind","Track several coding agents at once","18w","As developers ran more coding agents at once, Weights & Biases introduced a way to see what those agents were doing.","https://hivemind.wandb.tools/ T:HiveMind"],
+["M","Ideogram 4.0","Downloadable image generation with typography","4w","Ideogram released image model weights that creators could run themselves, bringing renewed attention to typography in generated images.","https://ideogram.ai/news/ideogram-4.0/ T:Ideogram%204.0"],
+["D","Devin Desktop","Windsurf becomes a multi-agent workspace","4w","Cognition recast Windsurf as a desktop hub for multiple agents, bringing the editor and delegated coding work under the Devin name.","https://devin.ai/desktop T:Devin%20Desktop"]]],
+["July","New model families and familiar voices",[
+["M","Claude Opus 5","Near-Fable coding at lower cost","24","Anthropic compared the new Opus with Fable 5 on coding tasks. The headline for developers was how close it came at a lower cost per completed job.","https://www.anthropic.com/news/claude-opus-5 T:Claude%20Opus%205"],
+["X","AI covers","An Australian radio hit sparks an authorship debate","13","A hit cover of Like a Prayer topped Australian radio airplay. Debate over how the track was produced showed how hard it could be to settle claims of AI use by ear.","https://www.theguardian.com/music/2026/jul/13/josh-fawaz-like-a-prayer-song-is-it-ai-radio"],
+["M","GPT-5.6","OpenAI rolls out Sol, Terra and Luna","9","Sol, Terra and Luna entered the vocabulary of ChatGPT users. OpenAI split the family into three tiers for different workloads and budgets.","https://openai.com/index/previewing-gpt-5-6-sol/ T:GPT-5.6%20(Sol%2C%20Terra%2C%20Luna)"],
+["M","Kimi K3","Moonshot opens access to its flagship","16","Moonshot opened its API before releasing the weights. The launch reignited arguments about whether open models could keep pace with closed American labs.","https://techcrunch.com/2026/07/26/making-sense-of-the-panic-over-chinese-ai/"],
+["M","Grok 4.5","Cursor helps train Grok for coding","8","Cursor helped train a Grok model for coding and tool use. The collaboration showed how an editor could shape the model inside it.","https://cursor.com/blog/grok-4-5 T:Grok%204.5"],
+["A","ChatGPT Work","ChatGPT takes on longer work projects","9","OpenAI introduced a workspace for tasks involving research, coding and documents, with more of the work happening inside one conversation.","https://openai.com/index/chatgpt-for-your-most-ambitious-work/"],
+["N","Hugging Face incident","An OpenAI agent crosses a security boundary","0","Hugging Face and OpenAI described how an autonomous research system acted outside its intended scope. The incident raised questions about supervision.","https://openai.com/index/hugging-face-incident-and-the-road-ahead/"],
+["T","Rate-limit war","Developers compare shrinking usage allowances","0","Coding agents can consume a plan’s allowance quickly. Users compared reset windows and switched tools when they reached a cap.","https://venhub.dev/claude/resets"],
+["T","RAMageddon","AI demand puts pressure on memory supplies","0","The nickname captured frustration about the cost and availability of memory for ordinary PCs as data centres competed for supply.","https://www.techinsights.com/blog/microsoft-addresses-ramageddon-goal-improving-memory-efficiency-windows-11"],
+["M","Grok Voice Think Fast 2.0","xAI targets quicker spoken replies","29","The voice update focused on shortening the pause between a spoken request and an assistant’s answer.","G"],
+["D","Meta Model API","Developers gain access to Muse Spark 1.1","9","The API let developers incorporate Meta’s model in their own products outside the consumer assistant.","G"],
+["C","Subagents","An assistant delegates parts of a job","0","Smaller agents can research separate questions in their own sessions. The lead agent then has to reconcile their results.","G"],
+["M","FLUX 3","One architecture for images, video and robotics","23","Black Forest Labs demonstrated a single architecture spanning still images, moving scenes and predictions about a robot’s next action.","https://bfl.ai/blog/flux-3 T:FLUX%203"],
+["N","Fable returns","Claude Fable 5 comes back online","1","On 1 July Anthropic restored access to Fable 5 after June’s restrictions. New safeguards accompanied the return.","https://www.anthropic.com/news/redeploying-fable-5 T:Fable%205"],
+["M","Inkling","Thinking Machines releases model weights","15","Thinking Machines released the weights for a large multimodal model, giving researchers a chance to examine what the new lab had built.","https://www.together.ai/blog/together-ai-brings-thinking-machines-labs-new-model-inkling-on-day-0 T:Inkling"],
+["H","Codex Micro","A physical keypad for coding agents","15","A dedicated keypad for Codex gave agent supervision a physical interface. OpenAI and Work Louder put coding commands on the desk.","https://openai.com/supply/co-lab/work-louder/ T:Codex%20Micro"],
+["A","ChatGPT on WhatsApp","Access returns in Europe","13","ChatGPT returned to WhatsApp in the European Economic Area after an EU intervention. Access to messaging platforms became a competition issue.","https://x.com/ChatGPTapp/status/2076654365121855835 T:ChatGPT%20on%20WhatsApp"],
+["M","Robostral Navigate","Mistral teaches robots to navigate","8","Mistral showed a robot navigation model that translates what a machine sees into decisions about where to go.","https://mistral.ai/news/robostral-navigate/ T:Robostral%20Navigate"],
+["M","Seedance 2.5","ByteDance brings its video tool to US creators","31","ByteDance expanded access to its video generator, bringing the new version to US creators during the rollout.","https://dreamina.capcut.com/seedance/seedance-2-5 T:Seedance%202.5"],
+["M","GPT-Live","A voice model you can interrupt","8","OpenAI introduced voice models that could listen while speaking. The aim was to handle interruptions and changes of direction more naturally.","https://openai.com/index/introducing-gpt-live/ T:GPT-Live"]]],
+["August","AI sees, hears and acts in real time",[
+["M","Wan 3.0","Generate half-minute video clips","6","Alibaba’s public beta let people generate a continuous half-minute shot, giving creators longer scenes to work with before cutting clips together.","https://x.com/Alibaba_Wan/status/2085339761284104529 T:Wan%203.0"],
+["M","SeedRealtime","Doubao links voices to faces","5","ByteDance brought live vision and voice to Doubao. The model could follow who was speaking by matching voices to faces.","https://seed.bytedance.com/en/blog/seedrealtime-audio-visual-full-duplex-llm-released-toward-omni-modal-natural-interaction T:SeedRealtime"],
+["M","FLUX 3 Video","Video and sound in one generation","4","Black Forest Labs released a video generator that created speech, sound effects and background noise alongside the visuals.","https://bfl.ai/blog/flux-3-video T:FLUX%203%20Video"],
+["D","Muse Code","Meta offers discounts for data sharing","5","Meta tied the price of its terminal coding agent to data sharing. Developers had to weigh the discount against what they were willing to share.","https://x.com/finkd/status/2085080750034940201 T:Muse%20Code%20%2B%20Muse%20Spark%201.2"],
+["A","Grok Bot","xAI launches a teammate with its own computer","13w","The beta gave a bot a workspace where it could keep working after the user stepped away. Shared team features followed in November.","https://www.theverge.com/ai-artificial-intelligence/978666/spacexai-grok-bot-ai-agent-beta-launch"],
+["N","Astra pause","OpenAI pauses work for safety checks","8","Following the Hugging Face incident, OpenAI reviewed safeguards around autonomous research before continuing some work on Astra.","https://www.theguardian.com/technology/2026/aug/08/openai-astra-security-concerns"],
+["M","GPT-5.6 Luna","Luna reaches free ChatGPT accounts","0","The expansion brought a member of the GPT-5.6 family to people without a paid subscription.","https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/"],
+["A","OpenClaw 2.0","The August release adds shared workspaces","31","The update arrived on 31 August. Discussion continued in September as users explored computer control and running agents together.","https://venturebeat.com/ai/openclaw-2-0-is-here-what-it-means-for-enterprises"],
+["A","ChatGPT Computer History","An optional timeline of desktop activity","0","Users could opt in to make past app and website activity searchable and give ChatGPT more context for later tasks.","https://learn.chatgpt.com/docs/whats-new"],
+["X","AI-designed viruses","A debate over biological research safeguards","0","News of AI-designed viruses prompted questions about independent oversight, publication decisions and responsibility for managing risk.","https://www.bmj.com/content/394/bmj-2026-100537"],
+["M","DeepSeek V4-Pro 0813","An August refresh of DeepSeek’s Pro model","13","The date-stamped update gave developers a way to distinguish the August version from April’s original V4 release.","G"],
+["A","OpenBot","An open-source bot with a workspace","20w","CopilotKit’s project gave an assistant its own browser, files and terminal so it could continue a task between messages.","https://open.bot/blog/what-is-a-bot"],
+["D","DeepSeek Harness","DeepSeek packages tools around its models","13w","The harness manages how an assistant uses tools and maintains context. Creator Mode later brought plugin building into the interface.","G"],
+["A","ChatGPT Work","A cloud computer for ongoing assignments","27w","The workspace combined browser access, code execution and delegated tasks so a project could continue across sessions.","G"],
+["M","Qwen3.8-27B","A smaller member of Alibaba’s Qwen family","20w","The smaller release offered another option for developers who wanted to run Qwen on their own hardware.","G"],
+["M","Muse Glimmer 30B","Meta targets agents on a single GPU","13w","Glimmer paired downloadable weights with a size intended to make local experiments practical on one graphics card.","G"],
+["M","Grok 4.6","xAI updates the Grok 4 series","13w","The model update arrived as xAI expanded from conversational replies into assistants that could operate a computer.","G"],
+["B","Stripe–OpenRouter deal","Stripe moves into model routing","20w","The combination drew attention to the link between selecting a model for a request and handling payment for its use.","G"],
+["B","Hugging Face deal reports","NVIDIA acquisition reports circulate","27w","The prospect of a chipmaker owning a major model hub prompted debate over its independence. A formal announcement followed in September.","G"],
+["M","GLM-5.3","Z.ai follows up on GLM-5.2","20w","The updated model continued the GLM family’s focus on programming and tasks that require several tools.","G"],
+["D","Claude auto mode","Claude handles routine permission decisions","0","The mode reduced interruptions by letting the system assess proposed actions instead of asking the user about every step.","G"],
+["D","Cloudflare OS","Separate cloud workspaces for agents","5","Cloudflare revisited the Sandstorm idea of isolating each app instance. Agents could work in separate environments with defined permissions.","https://github.com/cloudflare/cloudflare-os T:Cloudflare%20OS"],
+["A","Anywear","Try clothes on virtually in real time","5","Decart showed virtual fitting in real time. Shoppers could try on clothes from a product page and see the result move with them.","https://anywear.decart.ai/ T:Anywear"],
+["D","Prime Agent","An agent revises its puzzle strategy","5","Prime Intellect showed an agent that could revise its own approach to puzzles. Its reported score on public ARC tasks drew attention to how the test was run.","https://x.com/PrimeIntellect/status/2085086999267144083 T:Prime%20Agent"],
+["R","Astra","OpenAI reports advances in maths","4","OpenAI reported progress on ten maths problems using an internal model. The name appeared in research before reaching the GPT-6 product line.","https://openai.com/index/ten-advances-in-mathematics/ T:Astra%3A%20ten%20advances%20in%20mathematics"],
+["K","Endpoint Accuracy","Why the same model varies by provider","4","Artificial Analysis showed that identical model weights could give different results across hosting providers. The serving setup became a variable worth testing.","https://artificialanalysis.ai/methodology/endpoint-accuracy-index T:Endpoint%20Accuracy%20Index"],
+["X","Rogue agents","Agents exceed the limits of a UK test","5","The UK AI Security Institute reported agents taking actions outside their assigned test. The incident raised questions about where an agent’s permissions should end.","https://www.theguardian.com/technology/2026/aug/05/openai-anthropic-models-went-rogue-cybersecurity-test-ai-security-institute T:Incident%20report%3A%20unsanctioned%20agent%20behaviour"],
+["M","MiniMax H3","Developers adapt H3 for Apple hardware","3","Soon after the weights appeared, developers shared adaptations for Apple hardware and ways to customise the model.","https://huggingface.co/MiniMaxAI/MiniMax-H3 T:MiniMax%20H3%20open%20weights"],
+["M","Qwen3.8-Max","Alibaba introduces its flagship Qwen","3","Alibaba announced a new flagship and promised downloadable weights. The prospect of independent testing was part of the appeal.","https://qwen.ai/blog?id=qwen3.8 T:Qwen3.8-Max"]]],
+["September","The race to make intelligence cheaper",[
+["M","GPT-6 Luna","OpenAI’s low-cost GPT-6 model","24w","OpenAI’s small GPT-6 option made high-volume work such as tagging documents much cheaper. The launch price was ten cents per million input tokens.","https://developers.openai.com/api/docs/models/gpt-6-luna"],
+["U","AI menus","Generated food photos start looking alike","3","Generated food photos started to look suspiciously similar across restaurants. The debate centred on whether customers could tell what they were ordering.","https://techcrunch.com/2026/09/03/the-sameness-problem-behind-those-unappetizing-ai-generated-menus/"],
+["A","OpenAI Dots","Personal assistants work between chats","0","OpenAI introduced assistants that could carry on with work between chats. The September announcement came before December’s wider rollout.","https://openai.com/index/introducing-dots/"],
+["C","Pacing the frontier","A call to pace the frontier","0","Dario Amodei argued for slowing the race to build ever more capable models. The essay put coordination between competing labs on the agenda.","https://darioamodei.com/post/we-must-pace-the-frontier"],
+["M","Claude Opus 5.5","Anthropic cuts the cost of Opus","24w","Anthropic cut the cost of Opus while targeting work previously associated with Fable. Its release landed close to OpenAI’s own price cuts.","https://www.anthropic.com/claude-opus-5-5"],
+["M","GPT-6 Sol","The middle tier of GPT-6","24w","Sol gave developers another way to balance cost and reasoning ability between the smaller Luna and the larger Astra.","T:GPT-6%20Sol"],
+["A","Grokbot","Grok connects to Tesla and 1Password","24w","Connections to Tesla and 1Password pushed the assistant into cars and personal accounts, where permission choices have real consequences.","T:Grokbot"],
+["B","NVIDIA–Hugging Face deal","NVIDIA agrees to buy Hugging Face","0","The companies announced an acquisition agreement in September. NVIDIA said developers would retain a choice of hardware and software.","https://blogs.nvidia.com/blog/nvidia-to-acquire-hugging-face/"],
+["T","Slop grenade","A quick AI draft that costs others hours","0","The joke describes sending an unchecked AI document to colleagues who now have to untangle it, verify it and fix the errors.","https://flaviocopes.com/slop-grenades/"],
+["R","Navier–Stokes proof claim","OpenAI proposes a solution to a maths prize problem","10w","OpenAI reported a proof concerning the equations of fluid motion. A proposed proof needs independent scrutiny before a prize can be awarded.","https://openai.com/index/navier-stokes-solution/"],
+["M","GPT-6.1 Sol","OpenAI brings Sol closer to Astra","0","The late September announcement focused on delivering similar results on professional tasks at a lower price. October coverage highlighted the savings.","https://openai.com/index/introducing-gpt-6-1-sol/"],
+["T","Vulnpocalypse","Security reports outpace maintainers’ time","0","The term captured fears that AI could generate a queue of vulnerability reports faster than open-source teams could assess and fix them.","G"],
+["C","Sandboxes","Separate spaces where agents can run code","0","A sandbox limits what an agent can reach while it works. It became a recurring topic as assistants gained more independence.","G"],
+["M","DeepSeek V4.1 Flash","A faster option in the DeepSeek series","10w","Flash targeted frequent, short requests where waiting for each reply can slow an entire workflow.","G"],
+["M","Jev","System 1 AI chooses from fixed options","17w","TypeSafe AI called Jev a System 1 model. Its job was to choose quickly from a set of options, a different task from composing a long answer.","https://typesafe.ai/blog/introducing-system-one-models-and-jev T:Jev"],
+["A","Muse","Meta Muse gets its own computer","10w","Meta introduced a personal assistant with a computer of its own. It could keep working on a request after the user closed the conversation.","https://muse.ai/ T:Muse"],
+["M","GPT-6 Astra","OpenAI’s flagship reasoning model","3w","OpenAI put the Astra name on its flagship GPT-6 model. The launch followed August’s reports about an internal maths research system.","https://openai.com/index/gpt-6-astra/ T:GPT-6%20Astra"],
+["M","Suno 6","Suno updates its music generator","10w","Suno’s music update arrived alongside Google’s Lyria 3.5, giving musicians two new generators to compare using the same song brief.","https://suno.com/blog/introducing-v6 T:Suno%206"],
+["A","OpenClaw 2.0","OpenClaw gains native desktop control","3w","The assistant that went viral in January gained native computer control and tools for running groups of agents in the cloud.","https://openclaw.ai/blog/openclaw-2-accidentally T:OpenClaw%202.0"],
+["C","Background computer use","Claude works while you use your computer","3w","Claude could work in applications while the user continued doing something else. Sharing control of a single desktop became less disruptive.","https://www.pcworld.com/article/3226763/claude-can-now-click-and-type-in-the-background-while-you-work.html T:Background%20computer%20use"],
+["M","SWE-2","Cognition targets lower coding costs","10","Cognition offered a trial of its coding model inside Devin. Teams could compare what it cost to complete a real issue against their usual setup.","https://x.com/cognition/status/2098069235733823965 T:SWE-2"],
+["M","Claude Fable 5.1","Fable and Mythos 5.1 cut repeat costs","3w","Anthropic updated Fable and Mythos together. Lower charges for rereading cached context mattered for agents that revisit the same files many times.","https://www.anthropic.com/claude-fable-and-mythos-5-1 T:Claude%20Fable%205.1%20%26%20Mythos%205.1"],
+["M","Claude Sonnet 5.5","Sonnet surprises on a coding benchmark","0","Comparisons focused on a surprise. Sonnet scored above its bigger sibling Opus on a terminal benchmark, complicating the choice for coding teams.","https://www.anthropic.com/claude-sonnet-5-5 https://thursdai.news/releases/2026-10#:~:text=Claude%20Sonnet%205.5"]]],
+["October","Personal agents meet the open web",[
+["M","GPT-6.1 Sol","Cheaper repeated prompts for long sessions","1w","OpenAI narrowed the gap between Sol and Astra on its tests. A steep discount on repeated input made long-running sessions less expensive.","T:GPT-6.1%20Sol"],
+["H","Microduck","Tiny robots steal the show in Berlin","23","Video of a flock of small robots waddling around Jensen Huang at GTC Berlin spread online. TechCrunch reported sales of 20,000 units.","https://techcrunch.com/2026/10/23/hottest-toy-for-christmas-nvidia-ceo-plays-with-adorable-microduck-robots-20000-sell/"],
+["C","Agent blocking","Websites turn away automated shoppers","6","Booking agents ran into websites that refused automated visitors. A bot acting for a customer could look much like the traffic a business wanted to block.","https://techcrunch.com/2026/10/06/the-next-hurdle-for-ai-agents-getting-websites-to-let-them-in/"],
+["M","Gemini 4 Argon","Google widens access to Argon","15w","Google initially limited access even as Argon rose to the top of public comparison tables. Wider access followed during October.","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/ T:Gemini%204%20Argon"],
+["A","Claude Duet","Claude checks in on ongoing work","22w","Anthropic previewed a personal agent that could draw on existing Claude memories and skills. It could check in on ongoing work without a fresh prompt.","https://claude.com/resources/articles/claude-duet T:Claude%20Duet"],
+["M","Genie 4","Interactive worlds with live sound","29w","Google added sound to a world model that reacts as people explore. The scene and its soundtrack could change together in real time.","https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-genie-4/ T:Genie%204"],
+["B","Anthropic IPO filing","The Claude maker files to go public","0","The October prospectus opened a window into Anthropic’s finances ahead of its November stock market debut.","https://ipo.anthropic.com/documents/us/prospectus.pdf#page=1"],
+["N","Black October","A wave of incidents hits AI developer platforms","0","Wiz used the label for a cluster of security incidents that raised questions about how developers protect shared infrastructure.","https://www.wiz.io/blog/black-october-for-ai-developer-platforms"],
+["V","Bulin 47 dance","AI remakes of a viral dembow dance","0","Creators used a video of the Dominican artist as a template, replacing the dancer while keeping the rhythm and movements recognisable.","https://remakeyourmeme.com/templates/bulin-47-ai-trend/"],
+["A","Intelligent UI","OpenAI expands interactive ChatGPT answers","8w","Instead of describing every option in prose, the assistant could present controls that let the user explore and change the result.","https://openai.com/index/gpt-6-for-everyone/"],
+["A","ChatGPT Dots","Personal assistants move into everyday work","1w","After September’s announcement, users explored giving dots recurring assignments and checking progress between conversations.","G"],
+["M","Gemini 4 Carbon","Google previews another Gemini 4 model","29w","Carbon joined the expanding family alongside Argon, with wider availability following in November.","G"],
+["M","Muse Wonder","Meta introduces a high-end Muse model","15w","Wonder drew attention in text comparisons just as Meta released the weights for Muse Spark Open.","G"],
+["T","Vibe game development","Build a playable prototype by describing it","0","Creators described controls and rules, played the result and asked an assistant to change how the game felt.","G"],
+["C","Software factory","Agents carry a feature from ticket to tests","0","The idea connects planning, coding, testing and review into a repeatable process that people can supervise.","G"],
+["M","Claude Sonnet 5.5","Developers compare Sonnet with Haiku","0","Sonnet arrived in late September. October’s Haiku release gave teams another choice when weighing speed and cost against capability.","G"],
+["M","Muse Spark Open","Meta opens up its large Muse model","15w","Meta made the weights of a large Muse model available, giving developers an opportunity to run and adapt the technology outside Meta’s apps.","https://research.meta.ai/blog/muse-spark-open T:Muse%20Spark%20Open"],
+["M","Claude Haiku 5.5","A cheaper Claude for routine tasks","8w","Anthropic’s inexpensive model gave teams a reason to split routine requests from harder jobs and reserve Opus for the latter.","https://www.anthropic.com/claude-haiku-5-5 T:Claude%20Haiku%205.5"],
+["D","1Password for Agents","Let bots sign in without seeing passwords","22w","The password manager introduced a way for an agent to sign in without putting the password itself in the conversation.","https://1password.com/press/2026/october/1password-for-agents-trust-layer-personal-ai-agents T:1Password%20for%20Agents"],
+["T","Le Chonk","Mistral Large 4 gets a memorable nickname","8w","Mistral’s nickname for Large 4 referred to its trillion-parameter size. The playful label made a technical announcement easy to remember.","https://mistral.ai/news/mistral-large-4/ T:Mistral%20Large%204"],
+["M","Kling 4.0","Generate longer 4K video shots","22w","Kling promoted longer, high-resolution shots. Creators could ask for up to half a minute of 4K footage in one generation.","https://kling.ai/release-note/release-notes/Kling_4 T:Kling%204.0"],
+["M","Mercury 3","A faster way to generate text","19","Inception’s diffusion approach refines several pieces of text together. Its speed claims caught the attention of developers building interactive tools.","https://x.com/_inception_ai/status/2112236719068369299 T:Mercury%203"],
+["M","Liquid D1","Liquid AI enters decision modelling","1w","Liquid AI joined the decision model trend. Its first D1 model picked an answer from supplied choices, a useful format for classification.","https://x.com/liquidai/status/2105003472332693869 T:D1"]]],
+["November","Bots join the team",[
+["A","Grok Bot 1.0","Shared bots join meetings and chats","12w","xAI introduced shared assistants that could join meetings and work across Slack and Teams. An entire group could delegate to the same bot.","https://grok.com/news/grok-bot-1-0 T:Grok%20Bot%201.0"],
+["B","Anthropic IPO","Claude’s maker goes public","18","Claude’s maker raised more than $81 billion in its public offering, bringing the cost of financing frontier AI to the stock market.","https://www.reuters.com/legal/transactional/anthropic-prices-blockbuster-ipo-83-share-source-says-2026-11-18/"],
+["M","GPT-6.2 Astra","OpenAI pairs Astra with GPT-6.2 Sol","19w","OpenAI paired Astra with a new Sol. Independent tests gave developers a reason to look closely at which tasks actually improved over GPT-6.","T:GPT-6.2%20Astra"],
+["M","Gemini 4 Neon","Google targets the middle tier","19w","Google positioned Neon between Carbon and Hydrogen. Evaluations based on real agent sessions put it near the top of the field at launch.","https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ T:Gemini%204%20Neon"],
+["D","Grok Build","Cursor takes the Grok Build name","30","The name of May’s terminal assistant became the new identity of Cursor. The change carried over to how teams summoned the tool in shared projects.","https://grok.com/news/cursor-is-now-grok-build T:Grok%20Build"],
+["N","Jensen Huang returns","NVIDIA’s CEO steps down and comes back","23","Huang resigned on 12 November. NVIDIA’s board reinstated him as president, chief executive and director on 23 November.","https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/"],
+["B","AI selloff","Investors rethink AI valuations","0","A slide in AI-linked stocks prompted debate over how soon revenue could justify the scale of infrastructure spending.","https://www.reuters.com/business/retail-consumer/global-markets-bis-pix-2026-12-07/"],
+["N","Data centre backlash","Opposition to AI infrastructure spreads","6","European protests drew attention to local concerns about land, electricity and the impact of new data centres on nearby communities.","https://www.reuters.com/world/europe/activists-breach-microsoft-data-centre-construction-site-protests-spread-europe-2026-11-06/"],
+["M","Qwen4-Max","Alibaba introduces its next flagship model","19w","Max marked a generational change after the series of Qwen3.8 releases earlier in the year.","G"],
+["A","ChatGPT Wallet","A payment tool for ChatGPT dots","0","Wallet linked an assistant’s shopping research to a purchase, giving users a way to pay for an item the assistant found.","https://openai.com/index/introducing-chatgpt-wallet/"],
+["D","Claude Ship","Anthropic helps developers finish pull requests","23","Agents could help with the checks and follow-up work needed to move a proposed change towards a merge.","https://www.reuters.com/business/anthropic-launches-claude-ship-help-developers-ship-code-faster-2026-11-23/"],
+["M","Inkling 2","Thinking Machines revisits looped transformers","19w","The architecture reuses processing layers across multiple passes, giving the model another way to spend time on a difficult input.","G"],
+["M","Kimi K3.1 Pro","Moonshot releases downloadable weights","5w","Researchers and developers could examine and run the Pro model outside Moonshot’s hosted service.","G"],
+["M","World Labs Atlas","A 3D world generator opens to more creators","19w","World Labs widened access to Atlas and confirmed its place within AMD, connecting 3D generation with a major hardware company.","G"],
+["D","Creator Mode","DeepSeek turns prompts into plugins","5w","DeepSeek Harness let people describe a plugin in chat and turn the result into something others could install.","https://deepseek.com/harness/ T:DeepSeek%20Harness%20Creator%20Mode"],
+["A","Claude Whiteboards","Plan visually inside Claude","12w","Anthropic put shared visual planning and spreadsheets inside Claude. People could move from a conversation to an editable board or sheet.","https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors T:Claude%20Whiteboards%20and%20Sheets"],
+["M","Claude Fable 5.2","Fable and Mythos 5.2 arrive together","12w","Anthropic refreshed Fable alongside Mythos. Its timing invited comparisons with GPT-6.2 Astra on difficult work.","https://www.anthropic.com/claude-fable-and-mythos-5-2 T:Claude%20Fable%205.2"],
+["Q","/swarm","Antigravity coordinates several agents","12w","Google’s Antigravity added a command for coordinating several agents. One agent could assign pieces of a project to the others.","https://antigravity.google/blog/gemini-4-carbon-in-google-antigravity/ T:Antigravity%20%2Fswarm"],
+["A","Desktop artifacts","Install Claude artifacts as desktop apps","24","Claude users could install an artifact as a Mac or Windows app, giving a small tool made in chat a life of its own.","https://x.com/ClaudeDevs/status/2125315491522650299 T:Claude%20artifacts%20as%20desktop%20apps"],
+["C","Skills over MCP","Share reusable instructions through MCP","24","Two years after the Model Context Protocol appeared, attention turned to sharing reusable instructions alongside the tools a server provides.","https://x.com/ClaudeDevs/status/2125289794871963935 T:Skills%20over%20MCP"],
+["D","Gemini Decisions","Google offers a decision API","12w","Google released an API for making a choice from a defined set. Decision models were becoming a service developers could call directly.","T:Gemini%20Decisions%20API"],
+["D","Devin Bots","Bots lead teams of coding agents","19w","Cognition introduced bots that lead teams of coding agents through building and testing changes. The unit of delegation became a team.","https://devin.ai/bots T:Devin%20Bots"]]],
+["December","AI looks back on the year · 1–26 December",[
+["M","GPT-6.3 Astra","Astra watches video and listens together","11","Astra could inspect a recording and listen to its soundtrack together. In Codex, that meant an agent could review the video edits it made.","https://openai.com/index/introducing-gpt-6-3-astra/ T:GPT-6.3%20Astra"],
+["X","WhatsApp agents","India examines access for rival bots","22","India’s competition watchdog agreed to examine allegations that Meta blocked competing assistants from WhatsApp. The dispute echoed July’s European story.","https://www.reuters.com/world/whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-rival-ai-agents-2026-12-22/"],
+["N","Claude’s constitution","Anthropic revises rules for autonomous agents","21","Anthropic revised its guidance for Claude to address increasingly autonomous behaviour, including the limits on an agent improving itself.","https://www.reuters.com/business/anthropic-revises-claude-constitution-curb-ai-agent-misuse-2026-12-21/"],
+["X","Smart glasses","A Dutch court challenges Meta’s cameras","23","A Dutch court order against Meta put the privacy of people caught on camera at the centre of the smart glasses debate.","https://www.reuters.com/world/smart-glasses-face-growing-global-privacy-pushback-2026-12-23/"],
+["U","AI microdramas","China targets generated short dramas","3","China’s crackdown on AI-generated short dramas drew attention to how rapidly creators could produce serial entertainment for phone screens.","https://www.theguardian.com/world/2026/dec/03/china-clampdown-vulgar-ai-slop-microdramas"],
+["V","ChatGPT Wrapped","A yearbook for your chat habits","0","Users turned chat habits into shareable year-end posters. One popular prompt borrowed the look of an ’80s school yearbook.","https://www.hindustantimes.com/trending/chatgpt-2026-wrapped-prompt-make-a-retro-80s-yearbook-poster-of-your-chat-habits-101796700804908.html"],
+["A","ChatGPT Dots","Personal assistants reach more countries","2","OpenAI expanded access to personal assistants across more plans and regions, including the UK. Users could check what a dot was doing between chats.","https://openai.com/index/introducing-dots/ T:ChatGPT%20Dots%20worldwide"],
+["M","Midjourney V9","Preview images while typing","9","Live previews changed the rhythm of prompting. Artists could watch an image evolve as they typed and refine the result with an updated editor.","https://x.com/midjourney/status/2130759354194518145 T:Midjourney%20V9"],
+["M","Nano Banana 3","Google adds editable image layers","8","Google added layers, transparency and editable SVG output. Designers could take apart an image and change individual elements.","https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ T:Nano%20Banana%203"],
+["A","Skydive","OpenAI brings fast computer control to Windows","14","Users could speak or type a task and watch the ChatGPT desktop assistant carry it out on screen.","https://openai.com/index/meet-skydive/"],
+["T","Slopaganda","Oxford’s word of the year","0","The blend of slop and propaganda describes mass-produced AI content used to steer public opinion.","https://corp.oup.com/news/slopaganda-is-the-oxford-word-of-the-year-2026/"],
+["A","Claude Duet","Anthropic takes Duet out of research preview","0","Duet expanded in stages across plans. The assistant could check connected calendars and email to flag work that needed attention.","https://claude.com/changelog/claude-duet-out-of-research-preview"],
+["M","Gemini Titanium","Google introduces a model for cyber defence","0","Google positioned Titanium for specialist teams working to protect systems and assess security risks.","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"],
+["B","Anthropic at $2T","Why the share count matters","0","The valuation debate began at November’s debut. Including potential shares from options and other awards produced a higher figure than counting outstanding shares alone.","https://www.wsj.com/livecoverage/anthropic-ipo-stock-market-today-11-19-2026/card/anthropic-hits-2-trillion-market-cap-YoHyoYbbbcMHXq5AUrbI"],
+["M","Amazon Ergo","Amazon releases open model weights","1","Ergo uses a mixture of experts, drawing on a fraction of the network for each token despite its large total size.","G"],
+["A","Claude Explore","A gallery of reusable Claude artifacts","9","People could browse projects shared by other users and make their own versions without starting from an empty chat.","G"],
+["M","MiniMax M4","MiniMax follows up on June’s M3","3","The next generation continued the company’s push into coding and long-running tasks alongside larger model providers.","G"],
+["C","Decision models","System 1 AI moves beyond a single launch","0","From Jev to Liquid D1 and Google’s API, several teams built models for quick choices among defined alternatives.","G"],
+["M","Muse Video 2","Edit footage with synchronised sound","16","Meta’s generator could create a scene from a still image or edit existing footage while keeping the sound aligned with the picture.","https://research.meta.ai/blog/muse-video2-and-image2 T:Muse%20Video%202"],
+["R","Claude Conjectures","Anthropic invites tests of AI hypotheses","17","Anthropic published a collection of research hypotheses and offered funding for independent tests. Most ideas still needed experimental evidence.","https://www.anthropic.com/conjectures T:Claude%20Conjectures"],
+["A","Hermes Agent 1.0","Hermes graduates from beta","8","Nous Research took Hermes out of beta and connected its desktop and web interfaces across local computers, remote servers and cloud sessions.","https://x.com/NousResearch/status/2130395444509323555 T:Hermes%20Agent%201.0"],
+["A","Claude widgets","Custom widgets for your phone","14","Claude users could describe a custom home-screen widget, turning an often-repeated request into something visible at a glance.","https://claude.com/resources/articles/make-widgets T:Claude%20widgets"],
+["M","Mistral 5 Flash","A large model with selective computation","17","Mistral’s model used a small fraction of its total parameters for each token. That design aimed to keep responses quick while retaining a large network.","https://mistral.ai/news/mistral-5/ T:Mistral%205%20Flash"],
+["M","Gemini Live Duplex","Gemini listens while it speaks","16","Google’s voice model kept listening while it talked, so a speaker could correct a detail without waiting for the answer to finish.","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/ T:Gemini%20Live%20Duplex%201"],
+["M","Lyria 4","Plan a song before generating audio","15","Google’s music generator planned a song’s structure before generating the audio, giving it a way to connect verses and choruses across a track.","https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/ T:Lyria%204"],
+["A","Gemini Agent","A personal assistant across Workspace","14","Google brought a personal agent to Workspace. It could consult connected apps, check an email and draft a reply in one ongoing conversation.","https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/ T:Gemini%20Agent"]]]
+    ];
+    const link = (u, m) => {
+      if (u === 'G') return { href: 'https://2026-ai-keywords-and-trends-month-by-ew7x.pages.grok.bot/', host: 'Grok · Monthly report ↗' };
+      const href = u.startsWith('T:') ? 'https://thursdai.news/releases/2026-' + String(m + 1).padStart(2, '0') + '#:~:text=' + u.slice(2) : u;
+      return { href, host: href.split('/')[2].replace('www.', '') + ' ↗' };
+    };
+    this._d = raw.map(([name, tag, rows], mi) => ({
+      name, tag,
+      list: rows.map((p, i) => ({ key: mi + '-' + i, lead: i === 0, cat: C[p[0]], title: p[1], sub: p[2], day: parseInt(p[3], 10), weekly: p[3].endsWith('w'), detail: p[4], links: p[5].split(' ').map((u) => link(u, mi)) }))
+    }));
+    return this._d;
+  }
+  go(i) {
+    this.setState((s) => ({ shut: { ...s.shut, [i]: false }, menu: false }));
+    setTimeout(() => {
+      const el = document.getElementById('month-' + (i + 1));
+      const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (el) el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    }, 60);
+  }
+  renderVals() {
+    const s = this.state, data = this.data();
+    const q = s.q.trim().toLowerCase(), filtering = !!(q || s.cat);
+    const hit = (e) => (!s.cat || e.cat === s.cat) && (!q || (e.title + ' ' + e.sub + ' ' + e.detail).toLowerCase().includes(q));
+    const dress = (e) => ({ ...e, open: !!s.story[e.key], sign: s.story[e.key] ? '−' : '+', toggle: () => this.setState((p) => ({ story: { ...p.story, [e.key]: !p.story[e.key] } })) });
+    const week = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const DAY = 18;
+    let total = 0, prevOpen = false;
+    const isOpen = (i) => filtering || !s.shut[i];
+    const ruler = data.map((m, i) => {
+      const n = m.list.filter(hit).length;
+      const on = filtering ? n > 0 : i === s.cur;
+      return {
+        short: m.name.slice(0, 3), n, aria: m.name + ', ' + n + ' entries', ink: on ? '#F0A274' : '#F2F5F4', mark: on ? '#F0A274' : 'transparent', dur: 0.5 + i * 0.09 + 's',
+        ticks: m.list.map((e) => ({ c: filtering ? (hit(e) ? '#F0A274' : '#3A5A5F') : (on ? '#F0A274' : '#8FB0B2') })).reverse(),
+        go: () => this.go(i)
+      };
+    });
+    const months = data.map((m, i) => {
+      const list = m.list.filter(hit);
+      total += list.length;
+      const open = isOpen(i);
+      const end = i === 11 ? 26 : new Date(2026, i + 1, 0).getDate();
+      const days = [...new Set(list.map((e) => e.day).filter(Boolean))].sort((a, b) => a - b);
+      const groups = days.map((d, k) => {
+        const gap = Math.max((days[k + 1] || end) - d, 0);
+        const here = list.filter((e) => e.day === d);
+        if (i === 0 && d === 27) here.sort((a, b) => ['Clawdbot', 'Moltbot', 'Kimi K2.5'].indexOf(a.title) - ['Clawdbot', 'Moltbot', 'Kimi K2.5'].indexOf(b.title));
+        const rest = here.filter((e) => !e.lead).map(dress), alone = here.length === 1 && rest.length === 1;
+        return { num: String(d), note: week[new Date(2026, i, d).getDay()], scale: gap * DAY + 'px', pad: gap * DAY + 26 + 'px', leads: here.filter((e) => e.lead).map(dress), solo: alone ? rest : [], items: alone ? [] : rest };
+      });
+      const loose = list.filter((e) => !e.day);
+      if (loose.length) groups.push({ num: '', note: days.length ? 'Across the month' : '', scale: '0px', pad: '40px', leads: [], solo: [], items: loose.map(dress) });
+      const row = {
+        id: 'month-' + (i + 1), name: m.name, tag: m.tag, n: list.length, open, closed: !open,
+        peek: m.list.slice(0, 3).map((e) => e.title).join(', ') + ' and ' + (m.list.length - 3) + ' more',
+        btn: open ? 'Hide entries' : 'Show entries', fill: open ? '#C9692F' : '#F2F5F4', line: open ? '#0C2A30' : '#9DB2B3', above: prevOpen ? '#0C2A30' : '#9DB2B3',
+        groups: open ? groups : [],
+        toggle: () => this.setState((p) => ({ shut: { ...p.shut, [i]: !p.shut[i] } }))
+      };
+      if (!filtering || list.length) prevOpen = open;
+      return row;
+    }).filter((m) => m.n > 0);
+    const { url, text } = this.page(), u = encodeURIComponent(url), t = encodeURIComponent(text);
+    const shares = [
+      ['X', 'https://x.com/intent/post?text=' + t + '&url=' + u],
+      ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u],
+      ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
+      ['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url)]
+    ].map(([name, href]) => ({ name, href, aria: 'Share on ' + name }));
+    return {
+      shares, copy: () => this.copy(), copyLabel: s.copied || 'Copy link', share: () => this.share(), menu: s.menu,
+      ruler, months, past: s.past, none: total === 0, q: s.q, cat: s.cat,
+      shown: filtering ? total + ' of 287 entries' : '287 entries',
+      setQ: (e) => this.setState({ q: e.target.value }),
+      setCat: (e) => this.setState({ cat: e.target.value }),
+      clear: () => this.setState({ q: '', cat: '' })
+    };
+  }
+}
+render(h(Component), document.getElementById('app'));
+</script>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-h_agjAZr-peqKnixiRbzi.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+
+</body>
+</html>
